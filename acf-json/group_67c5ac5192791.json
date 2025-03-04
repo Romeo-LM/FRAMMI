@@ -1,0 +1,189 @@
+{
+    "key": "group_67c5ac5192791",
+    "title": "PERSONALISATION SITE",
+    "fields": [
+        {
+            "key": "field_67c5ac51202b4",
+            "label": "COULEUR PRINCIPALE",
+            "name": "primaryColor",
+            "aria-label": "",
+            "type": "color_picker",
+            "instructions": "renseigner la couleur principale du site (couleur de fond)",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "enable_opacity": 0,
+            "return_format": "string"
+        },
+        {
+            "key": "field_67c5acb0202b5",
+            "label": "COULEUR SECONDAIRE",
+            "name": "secondaryColor",
+            "aria-label": "",
+            "type": "color_picker",
+            "instructions": "Renseigner la couleur secondaire du site (texte)\r\nps : Les 2 couleurs échangent leur place par moment dans le thème",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "enable_opacity": 0,
+            "return_format": "string"
+        },
+        {
+            "key": "field_67c5ada03ca00",
+            "label": "COULEUR TERTIAIRE",
+            "name": "thirdColor",
+            "aria-label": "",
+            "type": "color_picker",
+            "instructions": "renseigner la couleur tertiaire du site (sous titre)",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "enable_opacity": 0,
+            "return_format": "string"
+        },
+        {
+            "key": "field_67c6204035009",
+            "label": "POLICE TITRE",
+            "name": "titleFont",
+            "aria-label": "",
+            "type": "file",
+            "instructions": "renseigner le fichier de votre police de titre",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "url",
+            "library": "all",
+            "min_size": "",
+            "max_size": "",
+            "mime_types": ".otf, .ttf"
+        },
+        {
+            "key": "field_67c620b13500b",
+            "label": "POLICE TEXTE",
+            "name": "textFont",
+            "aria-label": "",
+            "type": "file",
+            "instructions": "renseigner le fichier de votre police de texte",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "url",
+            "library": "all",
+            "min_size": "",
+            "max_size": "",
+            "mime_types": ".otf, .ttf"
+        },
+        {
+            "key": "field_67c620c83500c",
+            "label": "LOGO FRAMMI",
+            "name": "logo",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "renseigner le logo des FRAMMI",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "url",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": "",
+            "preview_size": "medium"
+        },
+        {
+            "key": "field_67c6fdad55dbf",
+            "label": "CATÉGORIES",
+            "name": "categories",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "renseigner vos catégories",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "table",
+            "pagination": 0,
+            "min": 1,
+            "max": 0,
+            "collapsed": "",
+            "button_label": "Ajouter un élément",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_67c6fddc55dc0",
+                    "label": "CATÉGORIE",
+                    "name": "categorie",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "renseigner une catégorie",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "court métrage",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_67c6fdad55dbf"
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "site-options"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1741094440
+}

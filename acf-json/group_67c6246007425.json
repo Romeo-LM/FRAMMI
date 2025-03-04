@@ -1,0 +1,47 @@
+{
+    "key": "group_67c6246007425",
+    "title": "HERO",
+    "fields": [
+        {
+            "key": "field_67c62460f6247",
+            "label": "H2",
+            "name": "heroSubTitle",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "renseigner un sous-titre pour le hero",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "prêt pour la XXème édition ?",
+            "prepend": "",
+            "append": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "front_page"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [
+        "the_content"
+    ],
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1741039139
+}

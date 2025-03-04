@@ -24,6 +24,14 @@ function load_scripts_and_style()
   ));
 }
 
+function authorise_extention($mime_types)
+{
+  $mime_types['ttf'] = 'font/ttf';
+  $mime_types['otf'] = 'font/otf';
+  return $mime_types;
+}
+add_filter('upload_mimes', 'authorise_extention');
+
 function frammi_redirect_after_login($redirect_to, $request, $user)
 {
   if (!is_wp_error($user)) {
@@ -71,89 +79,156 @@ function register_videos_admin_page()
 }
 add_action('admin_menu', 'register_videos_admin_page');
 
+function create_video_category_taxonomy() {
+  register_taxonomy(
+      'video_category',
+      'video',
+      array(
+          'label' => 'Catégories de vidéos',
+          'rewrite' => array('slug' => 'video-category'),
+          'hierarchical' => true,
+      )
+  );
+}
+add_action('init', 'create_video_category_taxonomy');
+
+// Suppression de toutes les catégories
+function reset_and_sync_video_categories() {
+  if (isset($_POST['reset_video_categories']) && current_user_can('administrator')) {
+      // 1️⃣ Supprimer toutes les catégories existantes
+      $terms = get_terms(array(
+          'taxonomy'   => 'video_category',
+          'hide_empty' => false, // Inclut celles sans vidéo associée
+      ));
+
+      if (!empty($terms) && !is_wp_error($terms)) {
+          foreach ($terms as $term) {
+              wp_delete_term($term->term_id, 'video_category');
+          }
+      }
+
+      // 2️⃣ Récupérer les nouvelles catégories depuis ACF
+      $categories_list = array();
+      $categories = get_field('categories', 'option'); // Vérifie bien que ce champ ACF est bien défini dans "Options"
+
+      if (!empty($categories) && is_array($categories)) {
+          foreach ($categories as $category) {
+              if (!empty($category['categorie'])) {
+                  $categories_list[] = sanitize_text_field($category['categorie']);
+              }
+          }
+      } else {
+          echo '<div class="notice notice-error"><p>Erreur : Aucune catégorie trouvée dans ACF.</p></div>';
+          return;
+      }
+
+      // 3️⃣ Ajouter uniquement les nouvelles catégories
+      foreach ($categories_list as $category) {
+          if (!term_exists($category, 'video_category')) {
+              wp_insert_term($category, 'video_category');
+          }
+      }
+
+      echo '<div class="updated notice"><p>Les catégories ont été mises à jour avec succès.</p></div>';
+  }
+}
+add_action('admin_init', 'reset_and_sync_video_categories');
+
 function display_user_videos()
 {
-  $users = get_users();
   echo '<div class="wrap"><h1>Vidéos des utilisateurs</h1>';
 
-  // Vérifie si une vidéo doit être supprimée
-  if (isset($_POST['delete_video']) && isset($_POST['user_id'])) {
-    $user_id = intval($_POST['user_id']);
-    delete_user_meta($user_id, 'video_url');
-    delete_user_meta($user_id, 'video_title');
-    echo '<div class="updated notice"><p>Vidéo supprimée avec succès.</p></div>';
-  }
+  // Récupérer les catégories de vidéos
+  $categories = get_terms(array(
+    'taxonomy' => 'video_category', // Assure-toi que c'est bien le bon nom de la taxonomie
+    'hide_empty' => false,
+  ));
 
-  // Suppression des utilisateurs de tous les niveaux (MM1, MM2, MM3)
-  if (isset($_POST['delete_all_subscribers']) && current_user_can('administrator')) {
-    $levels_to_delete = ['MMI1', 'MMI2', 'MMI3'];
-
-    foreach ($levels_to_delete as $level) {
-      $args = array(
-        'meta_key'   => 'user_level',
-        'meta_value' => $level,
-        'fields'     => 'ids'
-      );
-      $users_to_delete = get_users($args);
-
-      foreach ($users_to_delete as $user_id) {
-        wp_delete_user($user_id);
-      }
-    }
-
-    echo '<div class="updated notice"><p>Tous les abonnés ont été supprimés avec succès.</p></div>';
-  }
-
-  // Filtrage par catégorie
+  // Vérifier s'il y a un filtre actif
   $filter_category = isset($_GET['filter_category']) ? sanitize_text_field($_GET['filter_category']) : '';
 
+  // Formulaire de filtrage
   echo '<form method="get" style="margin-bottom: 20px;">
-          <input type="hidden" name="page" value="user-videos">
-          <label for="filter_category">Filtrer par catégorie :</label>
-          <select name="filter_category">
-              <option value="">Toutes</option>
-              <option value="Documentaire" ' . selected($filter_category, "Documentaire", false) . '>Documentaire</option>
-              <option value="CourtMetrage" ' . selected($filter_category, "CourtMetrage", false) . '>Court Metrage</option>
-              <option value="Clip" ' . selected($filter_category, "Clip", false) . '>Clip</option>
-              <option value="Pub" ' . selected($filter_category, "Pub", false) . '>Pub</option>
-              <option value="Animation" ' . selected($filter_category, "Animation", false) . '>Animation</option>
-              <option value="OVNI" ' . selected($filter_category, "OVNI", false) . '>OVNI</option>
-          </select>
-          <button type="submit" class="button">Filtrer</button>
+            <input type="hidden" name="page" value="user-videos">
+            <label for="filter_category">Filtrer par catégorie :</label>
+            <select name="filter_category">
+                <option value="">Toutes</option>';
+
+  foreach ($categories as $category) {
+    echo '<option value="' . esc_attr($category->slug) . '" ' . selected($filter_category, $category->slug, false) . '>' . esc_html($category->name) . '</option>';
+  }
+
+  echo '</select>
+            <button type="submit" class="button">Filtrer</button>
         </form>';
 
-  echo '<table class="widefat"><thead><tr>
-        <th>Utilisateur</th>
-        <th>Niveau</th>
-        <th>Catégorie</th>
-        <th>Titre</th>
-        <th>Vidéo</th>
-        <th>Actions</th>
-    </tr></thead><tbody>';
+  // Construire la requête WP_Query avec le filtre
+  $args = array(
+    'post_type' => 'video',
+    'posts_per_page' => -1,
+  );
 
-  foreach ($users as $user) {
-    $video_url = get_user_meta($user->ID, 'video_url', true);
-    $video_title = get_user_meta($user->ID, 'video_title', true);
-    $user_level = get_user_meta($user->ID, 'user_level', true);
-    $video_category = get_user_meta($user->ID, 'video_category', true);
+  if (!empty($filter_category)) {
+    $args['tax_query'] = array(
+      array(
+        'taxonomy' => 'video_category',
+        'field'    => 'slug',
+        'terms'    => $filter_category,
+      ),
+    );
+  }
 
-    // Vérifie si la vidéo correspond au filtre sélectionné
-    if ($video_url && ($filter_category == '' || $video_category == $filter_category)) {
-      echo '<tr>';
-      echo '<td>' . esc_html($user->display_name) . '</td>';
-      echo '<td>' . esc_html($user_level) . '</td>';
-      echo '<td>' . esc_html($video_category) . '</td>';
-      echo '<td>' . esc_html($video_title) . '</td>';
-      echo '<td><video width="200" controls><source src="' . esc_url($video_url) . '" type="video/mp4"></video></td>';
-      echo '<td>
-                  <a href="' . esc_url($video_url) . '" download class="button button-primary">Télécharger</a>
-                  <form method="post" style="display:inline;">
-                      <input type="hidden" name="user_id" value="' . esc_attr($user->ID) . '">
-                      <button type="submit" name="delete_video" class="button button-danger" onclick="return confirm(\'Supprimer cette vidéo ?\')">Supprimer</button>
-                  </form>
-                </td>';
-      echo '</tr>';
+  $videos_query = new WP_Query($args);
+
+  echo '<table class="widefat">
+        <thead>
+            <tr>
+                <th>Utilisateur</th>
+                <th>Niveau</th>
+                <th>Catégorie</th>
+                <th>Titre</th>
+                <th>Vidéo</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>';
+
+  if ($videos_query->have_posts()) {
+    while ($videos_query->have_posts()) {
+      $videos_query->the_post();
+      $video_url = get_field('video_url');
+      $video_title = get_the_title();
+      $user_level = get_field('user_level');
+      $video_category = get_the_terms(get_the_ID(), 'video_category'); // Récupération de la taxonomie
+      $author_id = get_the_author_meta('ID');
+      $author_name = get_the_author();
+
+      // Affichage des catégories
+      $category_names = [];
+      if ($video_category && !is_wp_error($video_category)) {
+        foreach ($video_category as $cat) {
+          $category_names[] = esc_html($cat->name);
+        }
+      }
+      $category_display = !empty($category_names) ? implode(', ', $category_names) : 'Non défini';
+
+      echo '<tr>
+                <td>' . esc_html($author_name) . '</td>
+                <td>' . esc_html($user_level) . '</td>
+                <td>' . $category_display . '</td>
+                <td>' . esc_html($video_title) . '</td>
+                <td><video width="200" controls><source src="' . esc_url($video_url) . '" type="video/mp4"></video></td>
+                <td>
+                    <a href="' . esc_url($video_url) . '" download class="button button-primary">Télécharger</a>
+                    <form method="post" style="display:inline;">
+                        <input type="hidden" name="video_id" value="' . get_the_ID() . '">
+                        <button type="submit" name="delete_video" class="button button-danger" onclick="return confirm(\'Supprimer cette vidéo ?\')">Supprimer</button>
+                    </form>
+                </td>
+            </tr>';
     }
+  } else {
+    echo '<tr><td colspan="6">Aucune vidéo trouvée.</td></tr>';
   }
 
   echo '</tbody></table></div>';
@@ -161,10 +236,59 @@ function display_user_videos()
   // Affichage du bouton de suppression des utilisateurs abonnés
   if (current_user_can('administrator')) {
     echo '<form method="post" style="margin-top: 20px;">
-          <button type="submit" name="delete_all_subscribers" class="button button-danger" onclick="return confirm(\'Êtes-vous sûr de vouloir supprimer tous les utilisateurs abonnés ?\')">Supprimer tous les abonnés</button>
-        </form>';
+            <button type="submit" name="delete_all_subscribers" class="button button-danger" onclick="return confirm(\'Êtes-vous sûr de vouloir supprimer tous les utilisateurs abonnés ?\')">Supprimer tous les abonnés</button>
+          </form>';
   }
+
+  if (current_user_can('administrator')) {
+    echo '<form method="post" style="margin-top: 20px;">
+            <button type="submit" name="reset_video_categories" class="button button-danger" onclick="return confirm(\'Êtes-vous sûr de vouloir rénitialiser les catégories ?\')">Rénitialiser les catégories</button>
+          </form>';
+  }
+  wp_reset_postdata();
 }
+
+
+// Suppression d'une vidéo
+if (isset($_POST['delete_video']) && isset($_POST['video_id'])) {
+  $video_id = intval($_POST['video_id']);
+  wp_delete_post($video_id, true);
+  echo '<div class="updated notice"><p>Vidéo supprimée avec succès.</p></div>';
+}
+
+add_action('admin_init', 'delete_all_subscribers_if_requested');
+
+function delete_all_subscribers_if_requested() {
+    if (isset($_POST['delete_all_subscribers']) && current_user_can('administrator')) {
+        $levels_to_delete = ['MMI1', 'MMI2', 'MMI3'];
+
+        foreach ($levels_to_delete as $level) {
+            $args = array(
+                'meta_key'   => 'user_level',
+                'meta_value' => $level,
+                'fields'     => 'ids'
+            );
+            $users_to_delete = get_users($args);
+
+            foreach ($users_to_delete as $user_id) {
+                $videos = get_posts(array(
+                    'post_type'   => 'video',
+                    'author'      => $user_id,
+                    'numberposts' => -1
+                ));
+
+                foreach ($videos as $video) {
+                    wp_delete_post($video->ID, true);
+                }
+
+                wp_delete_user($user_id);
+            }
+        }
+
+        echo '<div class="updated notice"><p>Tous les abonnés et leurs vidéos ont été supprimés avec succès.</p></div>';
+    }
+}
+
 
 if (function_exists('acf_add_options_page')) {
   acf_add_options_page(array(
@@ -176,7 +300,8 @@ if (function_exists('acf_add_options_page')) {
   ));
 }
 
-function custom_acf_css_variables() {
+function custom_acf_css_variables()
+{
   $primary_color = get_field('primaryColor', 'option') ?: '#000';
   $secondary_color = get_field('secondaryColor', 'option') ?: '#fff';
   $third_color = get_field('thirdColor', 'option') ?: '#214492';

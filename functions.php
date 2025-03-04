@@ -41,6 +41,15 @@ function frammi_redirect_after_login($redirect_to, $request, $user)
 }
 add_filter('login_redirect', 'frammi_redirect_after_login', 10, 3);
 
+add_action('after_setup_theme', 'hide_admin_bar_for_subscribers');
+
+function hide_admin_bar_for_subscribers() {
+    if (current_user_can('subscriber') && !is_admin()) {
+        show_admin_bar(false);
+    }
+}
+
+
 function frammi_register_menus()
 {
   register_nav_menus(array(

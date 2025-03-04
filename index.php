@@ -1,15 +1,11 @@
 <?php
-
-
 get_header();
 ?>
-<div class="main">
+<main>
     <section class="hero">
         <h2><?php echo get_field('heroSubTitle') ?></h2>
     </section>
-
-</div>
+</main>
 
 <?php
-
 get_footer();

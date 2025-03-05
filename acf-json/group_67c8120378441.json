@@ -80,12 +80,12 @@
             "maxlength": "",
             "rows": 15,
             "placeholder": "Les FRAMMI c'est, ...",
-            "new_lines": ""
+            "new_lines": "br"
         },
         {
             "key": "field_67c85b8ca405e",
             "label": "PARALAX FOND",
-            "name": "sectionParalax",
+            "name": "section1Paralax",
             "aria-label": "",
             "type": "image",
             "instructions": "renseigner une image pour une paralax de fond",
@@ -128,5 +128,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1741183927
+    "modified": 1741186434
 }

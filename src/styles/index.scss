@@ -22,10 +22,11 @@ section.hero {
     a {
         display: block;
 
-        svg{
+        svg {
             height: 10vh;
         }
     }
+
     .st0 {
         fill: none;
     }
@@ -79,3 +80,41 @@ section.hero {
     }
 }
 
+section.one {
+    background-color: $primary_color;
+    background-image: none;
+    background-position: center;
+    background-size: 50vh;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: $secondary_color;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 64px;
+
+    div.title {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+    }
+
+    h2 {
+        font-size: 32px;
+        line-height: 36px;
+    }
+
+    h3,
+    p {
+        font-size: 24px;
+        line-height: 28px;
+    }
+
+    p {
+        max-width: 70%;
+        text-align: center;
+    }
+
+}

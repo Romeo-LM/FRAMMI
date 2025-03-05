@@ -5,6 +5,7 @@ export default class Index {
         console.log('init Index');
 
         const canvas = document.querySelector('.animation');
+        const section1 = document.querySelector('section.one')
 
         if (canvas) {
             lottie.loadAnimation({
@@ -14,6 +15,10 @@ export default class Index {
                 autoplay: true,
                 path: canvas.dataset.lottiePath
             });
+        }
+
+        if (section1) {
+            section1.style.backgroundImage = `url(${section1.dataset.urlParalax})`
         }
     }
 }

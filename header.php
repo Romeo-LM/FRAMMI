@@ -16,14 +16,20 @@
 
         <nav>
             <?php
+            $homepage_id = get_option('page_on_front');
+
             for ($i = 1; $i <= 5; $i++) {
-                if (get_field('section' . $i . 'Nav')) {
+                $field_value = get_field('section' . $i . 'Nav', $homepage_id);
+                if ($field_value) {
             ?>
-                    <a href="<?php echo esc_url(home_url() . "#" . get_field('section' . $i . 'Nav')); ?>"><?php echo esc_textarea(get_field('section' . $i . 'Nav')); ?></a>
+                    <a href="<?php echo esc_url(home_url() . "#" . $field_value); ?>">
+                        <?php echo esc_html($field_value); ?>
+                    </a>
             <?php
                 }
             }
             ?>
+
         </nav>
         <?php
         wp_nav_menu(array(

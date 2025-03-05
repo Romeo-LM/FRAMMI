@@ -1,0 +1,158 @@
+{
+    "key": "group_67c8a67c4da5b",
+    "title": "SECTION 3",
+    "fields": [
+        {
+            "key": "field_67c8a67cc1012",
+            "label": "TITRE",
+            "name": "section3Title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "renseigner le titre de la section n°3 de la page d'accueil",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "LES CATEGORIES",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_67c8a706c1014",
+            "label": "TITRE NAV",
+            "name": "section3Nav",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "renseigner le titre de la section pour le menu",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "CATÉGORIES",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_67c8a6d9c1013",
+            "label": "SOUS-TITRE",
+            "name": "section3Subtitle",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "renseigner le sous-titre de la section n°3 de la page d'accueil",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "6 pour la 16e édition !",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_67c8a732c1015",
+            "label": "CATÉGORIES",
+            "name": "section3categories",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "renseigner les vos différentes catégories de film pour les FRAMMI",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "table",
+            "pagination": 0,
+            "min": 1,
+            "max": 0,
+            "collapsed": "",
+            "button_label": "Ajouter un élément",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_67c8a780c1016",
+                    "label": "NOM",
+                    "name": "categoryName",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "renseigner le nom de votre catégorie",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "PUB",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_67c8a732c1015"
+                },
+                {
+                    "key": "field_67c8a7c7c1017",
+                    "label": "ICÔNE",
+                    "name": "catégoryIcone",
+                    "aria-label": "",
+                    "type": "image",
+                    "instructions": "renseigner l'icône de votre catégorie",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "url",
+                    "library": "all",
+                    "min_width": "",
+                    "min_height": "",
+                    "min_size": "",
+                    "max_width": "",
+                    "max_height": "",
+                    "max_size": "",
+                    "mime_types": "",
+                    "preview_size": "medium",
+                    "parent_repeater": "field_67c8a732c1015"
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "front_page"
+            }
+        ]
+    ],
+    "menu_order": 3,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [
+        "the_content"
+    ],
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1741203761
+}

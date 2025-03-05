@@ -64,8 +64,33 @@
         },
         {
             "key": "field_67c830f500ea1",
-            "label": "ICONE",
-            "name": "section2Icone",
+            "label": "ICONE GAUCHE",
+            "name": "section2IconeG",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "renseigner un icone qui sera en dessous du bouton de participation",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "url",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": "",
+            "preview_size": "medium"
+        },
+        {
+            "key": "field_67c8970dde3d6",
+            "label": "ICONE DROIT",
+            "name": "section2IconeD",
             "aria-label": "",
             "type": "image",
             "instructions": "renseigner un icone qui sera en dessous du bouton de participation",
@@ -108,5 +133,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1741173125
+    "modified": 1741199132
 }

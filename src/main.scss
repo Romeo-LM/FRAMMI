@@ -25,3 +25,57 @@ b {
 h3 {
     color: $third_color;
 }
+
+a.button, ul.menu a {
+    position: relative;
+    display: block;
+    padding: 12px;
+    background-color: $third_color;
+    border: 1px solid $third_color;
+    border-radius: 8px;
+    transition: all 300ms;
+    overflow: hidden;
+    width: fit-content;
+    height: fit-content;
+
+    p {
+        position: relative;
+        z-index: 2;
+        color: $secondary_color;
+    }
+
+    &::after {
+        position: absolute;
+        top: calc(-12px); //-padding
+        left: calc(-100% - 12px * 2 - 1px * 2); //largeur - padding - border
+        content: "";
+        width: calc(100% + 12px * 2 + 1px * 2); //largeur + padding + border
+        height: calc(100% + 12px * 2 + 1px * 2);
+        background-color: $primary_color;
+        transition: all 300ms;
+    }
+
+    &:hover {
+
+        &::after {
+            left: calc(-12px); //-padding
+        }
+    }
+}
+
+div.title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    h2 {
+        font-size: 32px;
+        line-height: 36px;
+    }
+
+    h3 {
+        font-size: 24px;
+        line-height: 28px;
+    }
+}

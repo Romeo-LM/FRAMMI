@@ -1,11 +1,28 @@
+div.transition {
+    background-image: none;
+    background-position: center;
+    background-size: contain;
+    background-repeat: repeat-x;
+
+    &:last-child{
+        transform: rotateZ(180deg);
+    }
+}
+
+section {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 64px 0;
+}
+
 section.hero {
     background-color: $primary_color;
     color: $secondary_color;
-    display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: space-between;
     padding: 32px;
+    gap: unset;
     height: calc(100dvh - $header_height - 32px * 2); //ecran - header - padding
 
     h2 {
@@ -88,31 +105,12 @@ section.one {
     background-repeat: no-repeat;
     background-attachment: fixed;
     color: $secondary_color;
-    display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 24px;
-    padding: 64px;
+    padding: 128px 0;
 
-    div.title {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 8px;
-    }
-
-    h2 {
-        font-size: 32px;
-        line-height: 36px;
-    }
-
-    h3,
     p {
         font-size: 24px;
         line-height: 28px;
-    }
-
-    p {
         max-width: 70%;
         text-align: center;
     }
@@ -120,5 +118,23 @@ section.one {
 }
 
 section.two {
-    
+
+    div.content {
+        position: relative;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        gap: auto;
+
+        img {
+            max-height: 600px;
+            max-width: 600px;
+            height: fit-content;
+            width: fit-content;
+        }
+
+        a {
+            position: absolute;
+        }
+    }
 }

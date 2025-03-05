@@ -5,7 +5,8 @@ export default class Index {
         console.log('init Index');
 
         const canvas = document.querySelector('.animation');
-        const section1 = document.querySelector('section.one')
+        const section1 = document.querySelector('section.one');
+        const transition = document.querySelectorAll('div.transition');
 
         if (canvas) {
             lottie.loadAnimation({
@@ -18,7 +19,23 @@ export default class Index {
         }
 
         if (section1) {
-            section1.style.backgroundImage = `url(${section1.dataset.urlParalax})`
-        }
+            section1.style.backgroundImage = `url(${section1.dataset.urlParalax})`;
+        };
+
+        if (transition) {
+
+            const imgBG = new Image();
+            imgBG.src = transition[0].dataset.urlEl;
+
+            transition.forEach(el => {
+                el.style.backgroundImage = `url(${el.dataset.urlEl})`; 
+            });
+
+            imgBG.onload = function () {
+                transition.forEach(el => {
+                    el.style.height = imgBG.height + 'px';
+                });
+            };
+        };
     }
 }

@@ -28,10 +28,44 @@ get_header();
 
     </section>
 
+    <div class="transition" data-url-el="<?php echo esc_url(get_field('sectionTransition')); ?>"></div>
+
     <section class="two" id="<?php echo get_field('section2Nav'); ?>">
-        <div class="transition" data-url-el="<?php echo esc_url(get_field('sectionTransition')); ?>"></div>
+
+        <div class="title">
+            <h2><?php echo acf_esc_html(get_field('section2Title')); ?></h2>
+            <h3><?php echo acf_esc_html(get_field('section2Subtitle')); ?></h3>
+        </div>
+
+        <div class="content">
+
+            <img src="<?php echo esc_url(get_field('section2IconeG')); ?>" alt="illustration">
+
+            <a href="<?php echo esc_url(home_url('/compte/')); ?>" class="button">
+                <p><?php echo get_field('section2Nav'); ?></p>
+            </a>
+
+            <img src="<?php echo esc_url(get_field('section2IconeD')); ?>" alt="illustration">
+
+
+        </div>
 
     </section>
+
+    <section class="three" id="<?php echo get_field('section3Nav'); ?>">
+
+        <div class="title">
+            <h2><?php echo acf_esc_html(get_field('section3Title')); ?></h2>
+            <h3><?php echo acf_esc_html(get_field('section3Subtitle')); ?></h3>
+        </div>
+
+    </section>
+
+    <section class="four" id="<?php echo get_field('section4Nav'); ?>">
+
+    </section>
+
+    <div class="transition" data-url-el="<?php echo esc_url(get_field('sectionTransition')); ?>"></div>
 </main>
 
 <?php

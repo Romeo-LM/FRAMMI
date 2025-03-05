@@ -2,7 +2,13 @@ $primary_color: var(--primary-color);
 $secondary_color: var(--secondary-color);
 $third_color: var(--third-color);
 
+$header_height: 120px;
+
 @import './styles/reset.css';
 @import './styles/header.scss';
 @import './styles/index.scss';
 
+sup {
+    vertical-align: super;
+    font-size: smaller;
+}

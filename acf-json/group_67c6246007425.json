@@ -21,6 +21,26 @@
             "placeholder": "prêt pour la XXème édition ?",
             "prepend": "",
             "append": ""
+        },
+        {
+            "key": "field_67c842d73e424",
+            "label": "ANIMATION LOGO",
+            "name": "heroLogoAnim",
+            "aria-label": "",
+            "type": "file",
+            "instructions": "renseigner le fichier JSON de votre animation lottie de votre logo",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "url",
+            "library": "all",
+            "min_size": "",
+            "max_size": "",
+            "mime_types": ".json"
         }
     ],
     "location": [
@@ -43,5 +63,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1741039139
+    "modified": 1741177660
 }

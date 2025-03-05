@@ -21,7 +21,7 @@
     "cross-env": "^7.0.3",
     "css-loader": "^6.2.0",
     "css-minimizer-webpack-plugin": "^5.0.0",
-    "esbuild-loader": "^3.0.1",
+    "esbuild-loader": "^4.3.0",
     "eslint": "^8.25.0",
     "eslint-config-prettier": "^8.2.0",
     "eslint-plugin-import": "^2.22.1",
@@ -41,5 +41,10 @@
     "webpack-cli": "^5.1.4",
     "webpack-dev-server": "^4.7.2",
     "webpack-notifier": "^1.15.0"
+  },
+  "dependencies": {
+    "@lottiefiles/dotlottie-web": "^0.40.1",
+    "lottie": "^0.0.1",
+    "lottie-web": "^5.12.2"
   }
 }

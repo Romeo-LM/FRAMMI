@@ -1,0 +1,112 @@
+{
+    "key": "group_67c829b417a60",
+    "title": "SECTION 2",
+    "fields": [
+        {
+            "key": "field_67c829b4d10df",
+            "label": "TITRE",
+            "name": "section2Title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "renseigner le titre de la section n°2 de la page d'accueil",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "TU VEUX PARTICIPER ?",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_67c82a05d10e0",
+            "label": "TITRE NAV",
+            "name": "section2Nav",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "renseigner le titre de la section pour le menu",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "PARTICIPER",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_67c82a3cd10e1",
+            "label": "SOUT-TITRE",
+            "name": "section2Subtitle",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "renseigner le sous-titre de la section n°2 de la page d'accueil",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "C’est ici que ca se passe.",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_67c830f500ea1",
+            "label": "ICONE",
+            "name": "section2Icone",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "renseigner un icone qui sera en dessous du bouton de participation",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "url",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": "",
+            "preview_size": "medium"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "front_page"
+            }
+        ]
+    ],
+    "menu_order": 2,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [
+        "the_content"
+    ],
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1741173125
+}

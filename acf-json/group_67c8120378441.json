@@ -1,0 +1,107 @@
+{
+    "key": "group_67c8120378441",
+    "title": "SECTION 1",
+    "fields": [
+        {
+            "key": "field_67c812046c70b",
+            "label": "TITRE",
+            "name": "section1Title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "renseigner le titre de la section n°1 de la page d'accueil",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "C’EST QUOI LES FRAMMI ?",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_67c8168d4fc3d",
+            "label": "TITRE NAV",
+            "name": "section1Nav",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "renseigner le titre de la section pour le menu",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "FRAMMI",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_67c8124b6c70c",
+            "label": "SOUS-TITRE",
+            "name": "section1Subtitle",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "renseigner le sous-titre de la section n°1 de la page d'accueil",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "Festival des Réalisations Audiovisuelles des MMI",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_67c812966c70d",
+            "label": "TEXTE",
+            "name": "section1Text",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "renseigner un texte pour la section n°1 de la page d'accueil",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "rows": 15,
+            "placeholder": "Les FRAMMI c'est, ...",
+            "new_lines": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "front_page"
+            }
+        ]
+    ],
+    "menu_order": 1,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [
+        "the_content"
+    ],
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1741166321
+}

@@ -28,9 +28,42 @@ function authorise_extention($mime_types)
 {
   $mime_types['ttf'] = 'font/ttf';
   $mime_types['otf'] = 'font/otf';
+  $mime_types['json'] = 'application/json';
   return $mime_types;
 }
 add_filter('upload_mimes', 'authorise_extention');
+
+function dynamic_favicon()
+{
+  $favicon_light = get_field('logoLight', 'option');
+  $favicon_dark = get_field('logoDark', 'option');
+
+  if ($favicon_light && $favicon_dark) {
+?>
+    <script>
+      function updateFavicon() {
+        const darkMode = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const favicon = document.querySelector("link[rel='icon']");
+        if (!favicon) {
+          const newFavicon = document.createElement("link");
+          newFavicon.rel = "icon";
+          document.head.appendChild(newFavicon);
+        }
+        document.querySelector("link[rel='icon']").href = darkMode ?
+          "<?php echo esc_url($favicon_dark); ?>" :
+          "<?php echo esc_url($favicon_light); ?>";
+      }
+
+      updateFavicon();
+      window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", updateFavicon);
+    </script>
+<?php
+  }
+}
+
+add_action('wp_head', 'dynamic_favicon');
+add_action('admin_head', 'dynamic_favicon');
+
 
 function frammi_redirect_after_login($redirect_to, $request, $user)
 {
@@ -43,12 +76,12 @@ add_filter('login_redirect', 'frammi_redirect_after_login', 10, 3);
 
 add_action('after_setup_theme', 'hide_admin_bar_for_subscribers');
 
-function hide_admin_bar_for_subscribers() {
-    if (current_user_can('subscriber') && !is_admin()) {
-        show_admin_bar(false);
-    }
+function hide_admin_bar_for_subscribers()
+{
+  if (current_user_can('subscriber') && !is_admin()) {
+    show_admin_bar(false);
+  }
 }
-
 
 function frammi_register_menus()
 {
@@ -61,12 +94,10 @@ add_action('after_setup_theme', 'frammi_register_menus');
 function frammi_add_account_menu($items, $args)
 {
   if ($args->theme_location == 'primary') {
-    $items .= '<a href="' . home_url() . '">Home</a>';
     if (is_user_logged_in()) {
-      $items .= '<a href="' . home_url('/compte/') . '">Mon compte</a>';
+      $items .= '<li><a href="' . home_url('/compte/') . '"><p>Mon compte</p></a></li>';
     } else {
-      $items .= '<a href="' . home_url('/connexion/') . '">Connexion</a>';
-      $items .= '<a href="' . home_url('/inscription/') . '">Inscription</a>';
+      $items .= '<a href="' . home_url('/connexion/') . '"><p>Connexion</p></a>';
     }
   }
   return $items;
@@ -88,57 +119,59 @@ function register_videos_admin_page()
 }
 add_action('admin_menu', 'register_videos_admin_page');
 
-function create_video_category_taxonomy() {
+function create_video_category_taxonomy()
+{
   register_taxonomy(
-      'video_category',
-      'video',
-      array(
-          'label' => 'Catégories de vidéos',
-          'rewrite' => array('slug' => 'video-category'),
-          'hierarchical' => true,
-      )
+    'video_category',
+    'video',
+    array(
+      'label' => 'Catégories de vidéos',
+      'rewrite' => array('slug' => 'video-category'),
+      'hierarchical' => true,
+    )
   );
 }
 add_action('init', 'create_video_category_taxonomy');
 
 // Suppression de toutes les catégories
-function reset_and_sync_video_categories() {
+function reset_and_sync_video_categories()
+{
   if (isset($_POST['reset_video_categories']) && current_user_can('administrator')) {
-      // 1️⃣ Supprimer toutes les catégories existantes
-      $terms = get_terms(array(
-          'taxonomy'   => 'video_category',
-          'hide_empty' => false, // Inclut celles sans vidéo associée
-      ));
+    //supprime toutes les catégories
+    $terms = get_terms(array(
+      'taxonomy'   => 'video_category',
+      'hide_empty' => false,
+    ));
 
-      if (!empty($terms) && !is_wp_error($terms)) {
-          foreach ($terms as $term) {
-              wp_delete_term($term->term_id, 'video_category');
-          }
+    if (!empty($terms) && !is_wp_error($terms)) {
+      foreach ($terms as $term) {
+        wp_delete_term($term->term_id, 'video_category');
       }
+    }
 
-      // 2️⃣ Récupérer les nouvelles catégories depuis ACF
-      $categories_list = array();
-      $categories = get_field('categories', 'option'); // Vérifie bien que ce champ ACF est bien défini dans "Options"
+    //Récupére les nouvelles 
+    $categories_list = array();
+    $categories = get_field('categories', 'option');
 
-      if (!empty($categories) && is_array($categories)) {
-          foreach ($categories as $category) {
-              if (!empty($category['categorie'])) {
-                  $categories_list[] = sanitize_text_field($category['categorie']);
-              }
-          }
-      } else {
-          echo '<div class="notice notice-error"><p>Erreur : Aucune catégorie trouvée dans ACF.</p></div>';
-          return;
+    if (!empty($categories) && is_array($categories)) {
+      foreach ($categories as $category) {
+        if (!empty($category['categorie'])) {
+          $categories_list[] = sanitize_text_field($category['categorie']);
+        }
       }
+    } else {
+      echo '<div class="notice notice-error"><p>Erreur : Aucune catégorie trouvée dans ACF.</p></div>';
+      return;
+    }
 
-      // 3️⃣ Ajouter uniquement les nouvelles catégories
-      foreach ($categories_list as $category) {
-          if (!term_exists($category, 'video_category')) {
-              wp_insert_term($category, 'video_category');
-          }
+    //Ajouter les nouvelles catégories
+    foreach ($categories_list as $category) {
+      if (!term_exists($category, 'video_category')) {
+        wp_insert_term($category, 'video_category');
       }
+    }
 
-      echo '<div class="updated notice"><p>Les catégories ont été mises à jour avec succès.</p></div>';
+    echo '<div class="updated notice"><p>Les catégories ont été mises à jour avec succès.</p></div>';
   }
 }
 add_action('admin_init', 'reset_and_sync_video_categories');
@@ -149,7 +182,7 @@ function display_user_videos()
 
   // Récupérer les catégories de vidéos
   $categories = get_terms(array(
-    'taxonomy' => 'video_category', // Assure-toi que c'est bien le bon nom de la taxonomie
+    'taxonomy' => 'video_category',
     'hide_empty' => false,
   ));
 
@@ -267,35 +300,36 @@ if (isset($_POST['delete_video']) && isset($_POST['video_id'])) {
 
 add_action('admin_init', 'delete_all_subscribers_if_requested');
 
-function delete_all_subscribers_if_requested() {
-    if (isset($_POST['delete_all_subscribers']) && current_user_can('administrator')) {
-        $levels_to_delete = ['MMI1', 'MMI2', 'MMI3'];
+function delete_all_subscribers_if_requested()
+{
+  if (isset($_POST['delete_all_subscribers']) && current_user_can('administrator')) {
+    $levels_to_delete = ['MMI1', 'MMI2', 'MMI3'];
 
-        foreach ($levels_to_delete as $level) {
-            $args = array(
-                'meta_key'   => 'user_level',
-                'meta_value' => $level,
-                'fields'     => 'ids'
-            );
-            $users_to_delete = get_users($args);
+    foreach ($levels_to_delete as $level) {
+      $args = array(
+        'meta_key'   => 'user_level',
+        'meta_value' => $level,
+        'fields'     => 'ids'
+      );
+      $users_to_delete = get_users($args);
 
-            foreach ($users_to_delete as $user_id) {
-                $videos = get_posts(array(
-                    'post_type'   => 'video',
-                    'author'      => $user_id,
-                    'numberposts' => -1
-                ));
+      foreach ($users_to_delete as $user_id) {
+        $videos = get_posts(array(
+          'post_type'   => 'video',
+          'author'      => $user_id,
+          'numberposts' => -1
+        ));
 
-                foreach ($videos as $video) {
-                    wp_delete_post($video->ID, true);
-                }
-
-                wp_delete_user($user_id);
-            }
+        foreach ($videos as $video) {
+          wp_delete_post($video->ID, true);
         }
 
-        echo '<div class="updated notice"><p>Tous les abonnés et leurs vidéos ont été supprimés avec succès.</p></div>';
+        wp_delete_user($user_id);
+      }
     }
+
+    echo '<div class="updated notice"><p>Tous les abonnés et leurs vidéos ont été supprimés avec succès.</p></div>';
+  }
 }
 
 
@@ -321,8 +355,22 @@ function custom_acf_css_variables()
       --primary-color: $primary_color;
       --secondary-color: $secondary_color;
       --third-color: $third_color;
-      --title-font: $title_font;
-      --text-font: $text_font;
-  }</style>";
+  }";
+
+  if ($title_font) {
+    echo "@font-face {
+        font-family: 'title';
+        src: url('$title_font');
+    }";
+  };
+
+  if ($text_font) {
+    echo "@font-face {
+        font-family: 'text';
+        src: url('$text_font');
+    }";
+  };
+
+  echo "</style>";
 }
 add_action('wp_head', 'custom_acf_css_variables');

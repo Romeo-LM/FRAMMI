@@ -1,7 +1,8 @@
 $primary_color: var(--primary-color);
 $secondary_color: var(--secondary-color);
 $third_color: var(--third-color);
-$title_font: var(--title-font);
-$text_font: var(--text-font);
 
 @import './styles/reset.css';
+@import './styles/header.scss';
+@import './styles/index.scss';
+

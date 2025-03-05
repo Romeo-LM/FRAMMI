@@ -17,14 +17,19 @@ get_header();
 
     </section>
 
-    <section class="one" data-url-paralax="<?php echo esc_url(get_field('section1Paralax')); ?>">
+    <section class="one" id="<?php echo get_field('section1Nav'); ?>" data-url-paralax="<?php echo esc_url(get_field('section1Paralax')); ?>">
 
         <div class="title">
             <h2><?php echo acf_esc_html(get_field('section1Title')); ?></h2>
             <h3><?php echo acf_esc_html(get_field('section1Subtitle')); ?></h3>
         </div>
-        
+
         <p><?php echo acf_esc_html(get_field('section1Text')); ?></p>
+
+    </section>
+
+    <section class="two" id="<?php echo get_field('section2Nav'); ?>">
+        <div class="transition" data-url-el="<?php echo esc_url(get_field('sectionTransition')); ?>"></div>
 
     </section>
 </main>

@@ -8,6 +8,11 @@ $header_height: 120px;
 @import './styles/header.scss';
 @import './styles/index.scss';
 
+html {
+    overscroll-behavior: none;
+    scroll-behavior: smooth;
+}
+
 sup {
     vertical-align: super;
     font-size: smaller;

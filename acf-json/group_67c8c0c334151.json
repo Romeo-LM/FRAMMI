@@ -1,0 +1,186 @@
+{
+    "key": "group_67c8c0c334151",
+    "title": "SECTION 4",
+    "fields": [
+        {
+            "key": "field_67c8c0c374a40",
+            "label": "TITRE",
+            "name": "section4Title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "renseigner le titre de la section n°4 de la page d'accueil",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "LES JURYS",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_67c8c13374a42",
+            "label": "TITRE NAV",
+            "name": "section4Nav",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "renseigner le titre de la section pour le menu",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "JURYS",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_67c8c0f574a41",
+            "label": "SOUS-TITRE",
+            "name": "section4Subtitle",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "renseigner le sous-titre de la section n°4 de la page d'accueil",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "3 pépites rien que pour vous !",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_67c8c452be69a",
+            "label": "JURYS",
+            "name": "jurys",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "renseigner vos membre du jury",
+            "required": 1,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_67c8c517ff0eb",
+                        "operator": "!=",
+                        "value": "1"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "table",
+            "pagination": 0,
+            "min": 1,
+            "max": 0,
+            "collapsed": "",
+            "button_label": "Ajouter un élément",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_67c8c49abe69b",
+                    "label": "IMAGE",
+                    "name": "section4JuryImg",
+                    "aria-label": "",
+                    "type": "image",
+                    "instructions": "renseigner une photo du membre du jury",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "url",
+                    "library": "all",
+                    "min_width": "",
+                    "min_height": "",
+                    "min_size": "",
+                    "max_width": "",
+                    "max_height": "",
+                    "max_size": "",
+                    "mime_types": "",
+                    "preview_size": "thumbnail",
+                    "parent_repeater": "field_67c8c452be69a"
+                },
+                {
+                    "key": "field_67c8c4d7be69c",
+                    "label": "NOM",
+                    "name": "section4JuryName",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "renseigner le nom de votre jury",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "John Doe",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_67c8c452be69a"
+                }
+            ]
+        },
+        {
+            "key": "field_67c8c517ff0eb",
+            "label": "LE JURY ARRIVE PROCHAINEMENT",
+            "name": "juryInComming",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "si activé affiche le message : \"le jury arrivent prochainement\" en bas de la div",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "le jury arrive prochainement",
+            "default_value": 0,
+            "ui": 0,
+            "ui_on_text": "",
+            "ui_off_text": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "front_page"
+            }
+        ]
+    ],
+    "menu_order": 4,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [
+        "the_content"
+    ],
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1741211164
+}

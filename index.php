@@ -64,18 +64,64 @@ get_header();
             $categories = get_field('section3categories');
 
             foreach ($categories as $i => $cat) {
-                ?>
+            ?>
                 <div class="category">
-                    <img src="<?php echo esc_url($cat['section3CategoryIcone']);?>" alt="<?php echo esc_textarea($cat['section3CategoryName']);?>">
-                    <p><?php echo esc_textarea($cat['section3CategoryName']);?></p>
+                    <img src="<?php echo esc_url($cat['section3CategoryIcone']); ?>" alt="<?php echo esc_textarea($cat['section3CategoryName']); ?>">
+                    <p><?php echo esc_textarea($cat['section3CategoryName']); ?></p>
                 </div>
-                <?php
+            <?php
             }
             ?>
         </div>
     </section>
 
     <section class="four" id="<?php echo get_field('section4Nav'); ?>">
+
+        <div class="title">
+            <h2><?php echo acf_esc_html(get_field('section4Title')); ?></h2>
+            <h3><?php echo acf_esc_html(get_field('section4Subtitle')); ?></h3>
+        </div>
+
+        <div class="jurys">
+            <?php
+            if (get_field('juryInComming') && !get_field('jurys')) {
+                for ($i = 0; $i < 3; $i++) {
+            ?>
+                    <div class="jury none"></div>
+                <?php
+                }
+                ?>
+                <?php
+            } else {
+                $jurys = get_field('jurys');
+                $nbjury = count($jurys);
+                foreach ($jurys as $i => $jury) {
+                ?>
+                    <div class="jury">
+                        <img src="<?php echo esc_url($jury['section4JuryImg']); ?>" alt="<?php echo esc_textarea($jury['section4JuryName']); ?>">
+                        <p><?php echo esc_textarea($jury['section4JuryName']); ?></p>
+                    </div>
+                    <?php
+                };
+
+                if ($nbjury <= 3) {
+                    for ($i = $nbjury; $i < 3; $i++) {
+                    ?>
+                        <div class="jury none"></div>
+            <?php
+                    }
+                }
+            }
+            ?>
+        </div>
+
+        <?php
+        if (get_field('juryInComming')) {
+        ?>
+            <p>ARRIVE PROCHAINEMENT !</p>
+        <?php
+        }
+        ?>
 
     </section>
 

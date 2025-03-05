@@ -198,6 +198,7 @@ section.three {
 }
 
 section.four {
+    align-items: center;
 
     div.jurys {
         display: flex;
@@ -248,5 +249,11 @@ section.four {
                 background-color: #D9D9D9;
             }
         }
+    }
+
+    > p {
+        font-family: title;
+        font-size: 32px;
+        line-height: 36px;
     }
 }

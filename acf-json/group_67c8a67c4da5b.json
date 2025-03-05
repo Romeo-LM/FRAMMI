@@ -87,7 +87,7 @@
                 {
                     "key": "field_67c8a780c1016",
                     "label": "NOM",
-                    "name": "categoryName",
+                    "name": "section3CategoryName",
                     "aria-label": "",
                     "type": "text",
                     "instructions": "renseigner le nom de votre catégorie",
@@ -108,7 +108,7 @@
                 {
                     "key": "field_67c8a7c7c1017",
                     "label": "ICÔNE",
-                    "name": "catégoryIcone",
+                    "name": "section3CategoryIcone",
                     "aria-label": "",
                     "type": "image",
                     "instructions": "renseigner l'icône de votre catégorie",
@@ -128,7 +128,7 @@
                     "max_height": "",
                     "max_size": "",
                     "mime_types": "",
-                    "preview_size": "medium",
+                    "preview_size": "thumbnail",
                     "parent_repeater": "field_67c8a732c1015"
                 }
             ]
@@ -154,5 +154,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1741203761
+    "modified": 1741206562
 }

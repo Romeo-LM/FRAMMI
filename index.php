@@ -59,6 +59,20 @@ get_header();
             <h3><?php echo acf_esc_html(get_field('section3Subtitle')); ?></h3>
         </div>
 
+        <div class="categories">
+            <?php
+            $categories = get_field('section3categories');
+
+            foreach ($categories as $i => $cat) {
+                ?>
+                <div class="category">
+                    <img src="<?php echo esc_url($cat['section3CategoryIcone']);?>" alt="<?php echo esc_textarea($cat['section3CategoryName']);?>">
+                    <p><?php echo esc_textarea($cat['section3CategoryName']);?></p>
+                </div>
+                <?php
+            }
+            ?>
+        </div>
     </section>
 
     <section class="four" id="<?php echo get_field('section4Nav'); ?>">

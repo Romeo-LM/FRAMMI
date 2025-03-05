@@ -84,7 +84,7 @@ get_header();
 
         <div class="jurys">
             <?php
-            if (get_field('juryInComming') && !get_field('jurys')) {
+            if (get_field('juryInComming')) {
                 for ($i = 0; $i < 3; $i++) {
             ?>
                     <div class="jury none"></div>

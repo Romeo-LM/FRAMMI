@@ -135,30 +135,82 @@ get_header();
         </div>
 
         <div class="content">
-            <?php echo get_field('section5Map')?>
+            <?php echo get_field('section5Map') ?>
 
             <div class="infos">
                 <?php
                 $infos = get_field('section5Infos');
 
                 foreach ($infos as $i => $info) {
-                    ?>
+                ?>
                     <div class="info">
                         <?php
                         if ($info['section5InfoIcone']) {
-                            ?>
-                                <img src="<?php echo esc_url($info['section5InfoIcone']); ?>" alt="<?php echo esc_html($info['section5Info']); ?>;?>">
-                            <?php
+                        ?>
+                            <img src="<?php echo esc_url($info['section5InfoIcone']); ?>" alt="<?php echo esc_html($info['section5Info']); ?>;?>">
+                        <?php
                         }
                         ?>
                         <p><?php echo acf_esc_html($info['section5Info']); ?></p>
-                    
+
                     </div>
-                    <?php
+                <?php
                 }
                 ?>
             </div>
         </div>
+
+    </section>
+
+    <section class="six" id="<?php echo get_field('section6Nav'); ?>">
+
+        <div class="title">
+            <h2><?php echo acf_esc_html(get_field('section6Title')); ?></h2>
+            <h3><?php echo acf_esc_html(get_field('section6Subtitle')); ?></h3>
+        </div>
+
+        <div class="content">
+            <?php
+            $prizesCategorie = get_field('section6Categories');
+            foreach ($prizesCategorie as $categorie) {
+                $prizes = $categorie['section6CategoriePrizes'];
+            ?>
+                <div class="categorie">
+                    <p><?php echo acf_esc_html($categorie['section6Categorie']); ?></p>
+                    <div class="prizes">
+
+                        <?php
+                        foreach ($prizes as $prize) {
+                        ?>
+                            <div class="prize">
+                                <?php
+                                if ($prize['section6CategoriePrizeIcone']) {
+                                ?>
+                                    <img src="<?php echo esc_url($prize['section6CategoriePrizeIcone']); ?>" alt="<?php echo acf_esc_html($prize['section6CategoriePrize']); ?>">
+                                <?php
+                                }
+                                ?>
+                                <p><?php echo acf_esc_html($prize['section6CategoriePrize']); ?></p>
+                            </div>
+
+                        <?php
+                        }
+                        ?>
+                    </div>
+                </div>
+
+            <?php
+            }
+            ?>
+        </div>
+
+        <?php
+        if (get_field('section6More')) {
+        ?>
+            <p><?php echo acf_esc_html(get_field('section6MoreText')); ?></p>
+        <?php
+        }
+        ?>
 
     </section>
 </main>

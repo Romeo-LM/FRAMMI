@@ -1,0 +1,252 @@
+{
+    "key": "group_67c977eb35ef2",
+    "title": "SECTION 6",
+    "fields": [
+        {
+            "key": "field_67c977eb0324b",
+            "label": "TITRE",
+            "name": "section6Title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "renseigner le titre de la section n° 6 de la page d'accueil",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "QUI GAGNE ?",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_67c978710324c",
+            "label": "TITRE NAV",
+            "name": "section6Nav",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "renseigner le nom de votre section pour les menus",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "PRIX",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_67c9789f0324d",
+            "label": "SOUS-TITRE",
+            "name": "section6Subtitle",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "renseigner le sous titre de la section n°6 de la page d'accueil",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "Les meilleurs bien sur !",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_67c978e00324e",
+            "label": "CATÉGORIES DE PRIX",
+            "name": "section6Categories",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "renseigner les différentes catégories de prix",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "table",
+            "pagination": 0,
+            "min": 1,
+            "max": 0,
+            "collapsed": "",
+            "button_label": "Ajouter un élément",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_67c97aa703253",
+                    "label": "NOM DE LA CATÉGORIE",
+                    "name": "section6Categorie",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "renseigner le nom de votre catégorie de prix",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "Meilleure réalisation  par catégories",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_67c978e00324e"
+                },
+                {
+                    "key": "field_67c9799a03250",
+                    "label": "PRIX",
+                    "name": "section6CategoriePrizes",
+                    "aria-label": "",
+                    "type": "repeater",
+                    "instructions": "renseigner les différents prix de votre catégorie",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "layout": "table",
+                    "pagination": 0,
+                    "min": 1,
+                    "max": 0,
+                    "collapsed": "",
+                    "button_label": "Ajouter un élément",
+                    "rows_per_page": 20,
+                    "sub_fields": [
+                        {
+                            "key": "field_67c979340324f",
+                            "label": "ICÔNE DU PRIX",
+                            "name": "section6CategoriePrizeIcone",
+                            "aria-label": "",
+                            "type": "image",
+                            "instructions": "renseigner un icône pour votre prix",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "url",
+                            "library": "all",
+                            "min_width": "",
+                            "min_height": "",
+                            "min_size": "",
+                            "max_width": "",
+                            "max_height": "",
+                            "max_size": "",
+                            "mime_types": "",
+                            "preview_size": "thumbnail",
+                            "parent_repeater": "field_67c9799a03250"
+                        },
+                        {
+                            "key": "field_67c979e403251",
+                            "label": "PRIX",
+                            "name": "section6CategoriePrize",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "renseigner le nom de votre prix",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "Clip",
+                            "prepend": "",
+                            "append": "",
+                            "parent_repeater": "field_67c9799a03250"
+                        }
+                    ],
+                    "parent_repeater": "field_67c978e00324e"
+                }
+            ]
+        },
+        {
+            "key": "field_67c97c706b209",
+            "label": "TEXTE ADDITIONNEL",
+            "name": "section6More",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "cocher si vous voulez rajouter du texte additionnel dans la div.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "Texte additionnel ?",
+            "default_value": 0,
+            "ui": 0,
+            "ui_on_text": "",
+            "ui_off_text": ""
+        },
+        {
+            "key": "field_67c97ce16b20a",
+            "label": "TEXT",
+            "name": "section6MoreText",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "renseigner votre texte additionnel",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_67c97c706b209",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "+ 2 trophées a découvrir le jour-j !",
+            "prepend": "",
+            "append": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "front_page"
+            }
+        ]
+    ],
+    "menu_order": 6,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [
+        "the_content"
+    ],
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1741258041
+}

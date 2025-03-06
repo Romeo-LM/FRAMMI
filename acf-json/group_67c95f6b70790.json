@@ -1,0 +1,178 @@
+{
+    "key": "group_67c95f6b70790",
+    "title": "SECTION 5",
+    "fields": [
+        {
+            "key": "field_67c95f6c756c2",
+            "label": "TITRE",
+            "name": "section5Title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "renseigner le titre de la section n°5 de la page d'accueil",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "INFOS PRATIQUES",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_67c96193756c3",
+            "label": "TITRE NAV",
+            "name": "section5Nav",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "renseigner le titre de la section pour le menu",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "INFOS PRATIQUES",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_67c961cb756c4",
+            "label": "SOUS-TITRE",
+            "name": "section5Subtitle",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "renseigner le sous-titre de la section n°5 de la page d'accueil",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "Pour nous retrouver le 15 Avril",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_67c96266756c5",
+            "label": "CARTE DES LIEUX",
+            "name": "section5Map",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "renseigner l'iframe google map des lieu",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "<iframe src=\"https:\/\/www.google.com\/maps\/d\/embed?...\"><\/iframe>",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_67c9647e7c9cc",
+            "label": "INFOS",
+            "name": "section5Infos",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "table",
+            "pagination": 0,
+            "min": 0,
+            "max": 0,
+            "collapsed": "",
+            "button_label": "Ajouter un élément",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_67c964997c9cd",
+                    "label": "ICÔNE",
+                    "name": "section5InfoIcone",
+                    "aria-label": "",
+                    "type": "image",
+                    "instructions": "renseigner un icône illustrant votre information",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "url",
+                    "library": "all",
+                    "min_width": "",
+                    "min_height": "",
+                    "min_size": "",
+                    "max_width": "",
+                    "max_height": "",
+                    "max_size": "",
+                    "mime_types": "",
+                    "preview_size": "medium",
+                    "parent_repeater": "field_67c9647e7c9cc"
+                },
+                {
+                    "key": "field_67c964e47c9ce",
+                    "label": "INFORMATION",
+                    "name": "section5Info",
+                    "aria-label": "",
+                    "type": "textarea",
+                    "instructions": "renseigner votre information",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "rows": 2,
+                    "placeholder": "Ouverture des portes : 18H30 Fermeture prévue : 23H30",
+                    "new_lines": "br",
+                    "parent_repeater": "field_67c9647e7c9cc"
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "front_page"
+            }
+        ]
+    ],
+    "menu_order": 5,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [
+        "the_content"
+    ],
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1741251929
+}

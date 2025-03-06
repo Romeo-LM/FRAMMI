@@ -126,6 +126,41 @@ get_header();
     </section>
 
     <div class="transition" data-url-el="<?php echo esc_url(get_field('sectionTransition')); ?>"></div>
+
+    <section class="five" id="<?php echo get_field('section5Nav'); ?>">
+
+        <div class="title">
+            <h2><?php echo acf_esc_html(get_field('section5Title')); ?></h2>
+            <h3><?php echo acf_esc_html(get_field('section5Subtitle')); ?></h3>
+        </div>
+
+        <div class="content">
+            <?php echo get_field('section5Map')?>
+
+            <div class="infos">
+                <?php
+                $infos = get_field('section5Infos');
+
+                foreach ($infos as $i => $info) {
+                    ?>
+                    <div class="info">
+                        <?php
+                        if ($info['section5InfoIcone']) {
+                            ?>
+                                <img src="<?php echo esc_url($info['section5InfoIcone']); ?>" alt="<?php echo esc_html($info['section5Info']); ?>;?>">
+                            <?php
+                        }
+                        ?>
+                        <p><?php echo acf_esc_html($info['section5Info']); ?></p>
+                    
+                    </div>
+                    <?php
+                }
+                ?>
+            </div>
+        </div>
+
+    </section>
 </main>
 
 <?php

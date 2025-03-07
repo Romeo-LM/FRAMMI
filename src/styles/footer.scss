@@ -1,0 +1,100 @@
+@use "variables";
+
+footer {
+    padding: 32px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 64px;
+    background-color: variables.$primary_color;
+    color: variables.$secondary_color;
+
+
+    div.content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+
+        >div,
+        nav {
+            width: 33%;
+        }
+
+        nav {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+
+            a {
+                font-size: 20px;
+                line-height: 24px;
+                font-weight: 400;
+            }
+        }
+
+        div.logo {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            gap: 32px;
+
+            div.mail a {
+                display: flex;
+                gap: 16px;
+                align-items: center;
+                font-size: 16px;
+                line-height: 20px;
+                color: variables.$secondary_color;
+                font-size: 24px;
+                line-height: 28px;
+
+
+                path {
+                    fill: variables.$third_color;
+                    transition: all 300ms;
+                }
+
+                &:hover {
+                    path {
+                        fill: variables.$secondary_color;
+                    }
+                }
+            }
+
+            img {
+                height: 200px;
+            }
+        }
+
+        div.links {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+
+            a {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: 1px solid variables.$third_color;
+                border-radius: 50%;
+                padding: 8px;
+                width: fit-content;
+                height: fit-content;
+                transition: all 300ms;
+
+                img {
+                    height: 24px;
+                }
+
+                &:hover {
+                    border-color: variables.$secondary_color;
+                }
+            }
+        }
+    }
+}

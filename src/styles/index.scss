@@ -1,3 +1,5 @@
+@use "variables";
+
 div.transition {
     background-image: none;
     background-position: center;
@@ -17,13 +19,12 @@ section {
 }
 
 section.hero {
-    background-color: $primary_color;
-    color: $secondary_color;
+    color: variables.$secondary_color;
     align-items: center;
     justify-content: space-between;
     padding: 32px;
     gap: unset;
-    height: calc(100dvh - $header_height - 32px * 2); //ecran - header - padding
+    height: calc(100dvh - variables.$header_height - 32px * 2); //ecran - header - padding
 
     h2 {
         font-family: text;
@@ -49,7 +50,7 @@ section.hero {
     }
 
     .st1 {
-        fill: $third_color;
+        fill: variables.$third_color;
     }
 
     @keyframes heart_one {
@@ -98,13 +99,12 @@ section.hero {
 }
 
 section.one {
-    background-color: $primary_color;
     background-image: none;
     background-position: center;
     background-size: 50vh;
     background-repeat: no-repeat;
     background-attachment: fixed;
-    color: $secondary_color;
+    color: variables.$secondary_color;
     align-items: center;
     padding: 128px 0;
 
@@ -118,6 +118,7 @@ section.one {
 }
 
 section.two {
+    background-color: variables.$secondary_color;
     gap: 24px;
 
     div.content {
@@ -140,8 +141,9 @@ section.two {
 }
 
 section.three {
-    border-top: 1px solid $third_color;
-    border-bottom: 1px solid $third_color;
+    background-color: variables.$secondary_color;
+    border-top: 1px solid variables.$third_color;
+    border-bottom: 1px solid variables.$third_color;
     align-items: center;
     gap: 64px;
 
@@ -154,7 +156,7 @@ section.three {
         max-width: 75%;
 
         div.category {
-            background-color: $primary_color;
+            background-color: variables.$primary_color;
             height: 240px;
             width: 240px;
             position: relative;
@@ -173,7 +175,7 @@ section.three {
 
             p {
                 transition: all 300ms 100ms;
-                color: $primary_color;
+                color: variables.$primary_color;
                 position: absolute;
                 bottom: 0;
                 z-index: -1;
@@ -198,6 +200,7 @@ section.three {
 }
 
 section.four {
+    background-color: variables.$secondary_color;
     align-items: center;
 
     div.jurys {
@@ -227,7 +230,7 @@ section.four {
                 transition: all 300ms 100ms;
                 position: absolute;
                 bottom: -28px;
-                color: $secondary_color;
+                color: variables.$secondary_color;
                 font-size: 25px;
                 line-height: 28px;
                 font-weight: 800;
@@ -259,8 +262,7 @@ section.four {
 }
 
 section.five {
-    background-color: $primary_color;
-    color: $secondary_color;
+    color: variables.$secondary_color;
 
     div.content {
         display: flex;
@@ -297,8 +299,7 @@ section.five {
 }
 
 section.six {
-    background-color: $primary_color;
-    color: $secondary_color;
+    color: variables.$secondary_color;
 
     div.content {
         display: flex;
@@ -307,8 +308,8 @@ section.six {
         gap: 120px;
 
         div.categorie {
-            background-color: $secondary_color;
-            color: $primary_color;
+            background-color: variables.$secondary_color;
+            color: variables.$primary_color;
             padding: 32px 16px;
             border-radius: 8px;
             width: 20%;
@@ -319,12 +320,13 @@ section.six {
             align-items: center;
             gap: 32px;
 
-            > p {
+            >p {
                 text-align: center;
                 font-size: 24px;
                 line-height: 28px;
                 font-weight: 700;
             }
+
             div.prizes {
                 display: flex;
                 flex-direction: column;
@@ -333,11 +335,11 @@ section.six {
                 div.prize {
                     display: flex;
                     align-items: center;
-    
+
                     img {
                         height: 32px;
                     }
-    
+
                     p {
                         font-size: 20px;
                         line-height: 24px;
@@ -347,8 +349,8 @@ section.six {
 
         }
     }
-    
-    > p {
+
+    >p {
         font-weight: 600;
         font-size: 24px;
         line-height: 28px;

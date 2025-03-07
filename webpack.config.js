@@ -82,26 +82,27 @@ const config = {
             },
           },
           {
-            loader: 'postcss-loader',
+            loader: "postcss-loader",
             options: {
               sourceMap: true,
-            }
+            },
           },
           {
             loader: "sass-loader",
             options: {
               sourceMap: true,
+              implementation: require("sass"),
             },
-          }
+          },
         ],
-      },
+      }, 
       {
         test: /\.(png|svg|jpe?g|gif)$/i,
         type: 'asset/resource',
       },
       {
         test: /\.(woff(2)?|ttf|eot)(\?v=\d+\.\d+\.\d+)?$/,
-        type: 'asset/resource'
+        type: 'asset/resource',  
       }
     ]
   },

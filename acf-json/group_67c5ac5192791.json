@@ -190,6 +190,109 @@
                     "parent_repeater": "field_67c6fdad55dbf"
                 }
             ]
+        },
+        {
+            "key": "field_67cb4d9a62451",
+            "label": "RÉSEAUX SOCIAUX",
+            "name": "reseaux_sociaux",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "renseigner vos réseaux sociaux",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "table",
+            "pagination": 0,
+            "min": 0,
+            "max": 0,
+            "collapsed": "",
+            "button_label": "Ajouter un élément",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_67cb4db862452",
+                    "label": "LIEN",
+                    "name": "rs_url",
+                    "aria-label": "",
+                    "type": "url",
+                    "instructions": "renseigner le lien vers votre réseau social",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "placeholder": "https:\/\/www.instagram.com\/romeo_l_m\/",
+                    "parent_repeater": "field_67cb4d9a62451"
+                },
+                {
+                    "key": "field_67cb4e2262453",
+                    "label": "ICÔNE",
+                    "name": "rs_icone",
+                    "aria-label": "",
+                    "type": "file",
+                    "instructions": "renseigner l'icône du réseau en utilisant votre couleur tertiaire (c'est mieux)",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "url",
+                    "library": "all",
+                    "min_size": "",
+                    "max_size": "",
+                    "mime_types": "",
+                    "parent_repeater": "field_67cb4d9a62451"
+                }
+            ]
+        },
+        {
+            "key": "field_67cb5028503ff",
+            "label": "TITRE FOOTER",
+            "name": "footerTitle",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "renseigner le titre de votre footer",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "UNE QUESTION ?",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_67cb506e50400",
+            "label": "SOUS-TITRE FOOTER",
+            "name": "footerSubtitle",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "renseigner le sous-titre de votre footer",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "C’est par ici",
+            "prepend": "",
+            "append": ""
         }
     ],
     "location": [
@@ -210,5 +313,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1741105056
+    "modified": 1741377687
 }

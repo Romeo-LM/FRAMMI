@@ -1,16 +1,17 @@
-$primary_color: var(--primary-color);
-$secondary_color: var(--secondary-color);
-$third_color: var(--third-color);
-
-$header_height: 120px;
-
+@use "sass:meta";
+@use './styles/variables.scss' as *;
 @import './styles/reset.css';
-@import './styles/header.scss';
-@import './styles/index.scss';
+@include meta.load-css('styles/header.scss');
+@include meta.load-css('styles/footer.scss');
+@include meta.load-css('styles/index.scss');
 
 html {
     overscroll-behavior: none;
     scroll-behavior: smooth;
+}
+
+body {
+    background-color: $primary_color    ;
 }
 
 sup {
@@ -22,11 +23,28 @@ b {
     font-weight: bold;
 }
 
+a,
+p,
+button,
+h3 {
+    font-family: text;
+    text-decoration: none;
+}
+
+h1,
+h2,
+h4,
+h5,
+h6 {
+    font-family: title;
+}
+
 h3 {
     color: $third_color;
 }
 
-a.button, ul.menu a {
+a.button,
+ul.menu a {
     position: relative;
     display: block;
     padding: 12px;
@@ -78,4 +96,23 @@ div.title {
         font-size: 24px;
         line-height: 28px;
     }
+}
+
+nav a {
+
+    font-size: 16px;
+    line-height: 20px;
+    font-weight: 600;
+    position: relative;
+    background: linear-gradient(to right, $third_color 50%, $secondary_color 50%);
+    background-size: 200% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: all 300ms;
+
+    &:hover {
+        background-position: 0 0;
+    }
+
 }

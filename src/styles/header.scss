@@ -1,26 +1,18 @@
-a,
-p,
-button,
-h3 {
-    font-family: text;
-    text-decoration: none;
-}
-
-h1,
-h2,
-h4,
-h5,
-h6 {
-    font-family: title;
-}
+@use "variables";
 
 header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom-left-radius: 16px;
+    border-bottom-right-radius: 16px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 24px 64px;
-    height: calc($header_height - 24px * 2);
-    background-color: $primary_color;
+    padding: variables.$padding 64px;
+    height: calc(variables.$header_height - variables.$padding * 2);
+    background-color: variables.$primary_color;
+    transition: all 300ms;
 
     a {
         img {
@@ -33,22 +25,9 @@ header {
         gap: 64px;
         align-items: center;
         justify-content: center;
+    }
 
-        a {
-            font-size: 16px;
-            line-height: 20px;
-            font-weight: 600;
-            position: relative;
-            background: linear-gradient(to right, $third_color 50%, $secondary_color 50%);
-            background-size: 200% 100%;
-            background-position: 100% 0;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            transition: all 300ms;
-
-            &:hover {
-                background-position: 0 0;
-            }
-        }
+    &.sticky {
+        padding: variables.$sticky-padding 64px;
     }
 }

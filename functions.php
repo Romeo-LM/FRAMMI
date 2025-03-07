@@ -7,6 +7,7 @@ function load_scripts_and_style()
 {
   $template_directory_uri = get_template_directory_uri();
   wp_enqueue_style('theme-style', $template_directory_uri . '/style.css', [], filemtime(get_template_directory() . '/style.css'));
+  wp_enqueue_style('FA-font', 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css');
 
   if (file_exists(get_template_directory() . '/dist/main.css')) {
     wp_enqueue_style('styles-bundle', $template_directory_uri . '/dist/main.css', [], filemtime(get_template_directory() . '/dist/main.css'));
@@ -29,6 +30,7 @@ function authorise_extention($mime_types)
   $mime_types['ttf'] = 'font/ttf';
   $mime_types['otf'] = 'font/otf';
   $mime_types['json'] = 'application/json';
+  $mime_types['svg'] = 'image/svg+xml'; 
   return $mime_types;
 }
 add_filter('upload_mimes', 'authorise_extention');

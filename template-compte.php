@@ -1,17 +1,16 @@
 <?php
 /* Template Name: Compte Utilisateur */
+ob_start();
 get_header();
 
-// Si l'utilisateur est déjà connecté, afficher son compte
 if (is_user_logged_in()) {
     $current_user = wp_get_current_user();
-    echo "<p>Bienvenue, " . esc_html($current_user->display_name) . "!</p>";
-    echo '<a href="' . wp_logout_url(home_url()) . '">Se déconnecter</a>';
+
 
     // Récupérer les catégories disponibles
-    $video_categories = get_terms(array(
+    $all_video_categories = get_terms(array(
         'taxonomy'   => 'video_category',
-        'hide_empty' => false, // On récupère toutes les catégories, même vides
+        'hide_empty' => false,
     ));
 
     if (isset($_POST['submit_video']) && !empty($_FILES['video_file'])) {
@@ -45,71 +44,107 @@ if (is_user_logged_in()) {
                 wp_set_object_terms($post_id, $video_category, 'video_category');
 
                 echo '<p>Vidéo uploadée avec succès !</p>';
+                wp_safe_redirect(add_query_arg('uploaded', 'true', $_SERVER['REQUEST_URI']));
+                exit;
             }
         } else {
             echo '<p>Erreur : ' . esc_html($movefile['error']) . '</p>';
         }
     }
 ?>
-
-    <h3>Uploader une vidéo</h3>
-    <form method="post" enctype="multipart/form-data">
-        <label for="video_title">Titre de la vidéo :</label>
-        <input type="text" name="video_title" required>
-
-        <label for="video_category">Catégorie :</label>
-        <select name="video_category" required>
+    <main class="account">
+        <div class="title">
+            <h1 class="hidden">page compte</h1>
+            <h2>Bienvenue, <?php echo esc_textarea($current_user->display_name) ?> !</h2>
             <?php
-            if (!empty($video_categories) && !is_wp_error($video_categories)) {
-                foreach ($video_categories as $category) {
-                    echo '<option value="' . esc_attr($category->slug) . '">' . esc_html($category->name) . '</option>';
-                }
-            } else {
-                echo '<option value="">Aucune catégorie disponible</option>';
+            if (isset($_GET['uploaded']) && $_GET['uploaded'] === 'true') {
+                echo '<p>Vidéo uploadée avec succès !</p>';
             }
             ?>
-        </select>
+        </div>
 
-        <input type="file" name="video_file" required>
-        <button type="submit" name="submit_video">Envoyer</button>
-    </form>
+        <div class="row">
+            <div class="videoBox">
+                <h2>vos vidéos</h2>
+                <?php
+                // Afficher les vidéos de l'utilisateur
+                $user_videos = get_posts(array(
+                    'post_type'   => 'video',
+                    'author'      => $current_user->ID,
+                    'post_status' => 'publish',
+                ));
 
-    <?php
-    // Afficher les vidéos de l'utilisateur
-    $user_videos = get_posts(array(
-        'post_type'   => 'video',
-        'author'      => $current_user->ID,
-        'post_status' => 'publish',
-    ));
+                if ($user_videos) {
+                    foreach ($user_videos as $video) {
+                        $video_url = get_field('video_url', $video->ID);
+                        $video_categories = get_the_terms($video->ID, 'video_category'); // Récupération des catégories
+                        $category_names = [];
 
-    if ($user_videos) {
-        foreach ($user_videos as $video) {
-            $video_url = get_field('video_url', $video->ID);
-            $video_categories = get_the_terms($video->ID, 'video_category'); // Récupération des catégories
-            $category_names = [];
+                        if (!empty($video_categories) && !is_wp_error($video_categories)) {
+                            foreach ($video_categories as $category) {
+                                $category_names[] = esc_html($category->name);
+                            }
+                        }
 
-            if (!empty($video_categories) && !is_wp_error($video_categories)) {
-                foreach ($video_categories as $category) {
-                    $category_names[] = esc_html($category->name);
-                }
-            }
+                        $categories_list = !empty($category_names) ? implode(', ', $category_names) : 'Non classé';
 
-            $categories_list = !empty($category_names) ? implode(', ', $category_names) : 'Non classé';
-
-            echo "<p><strong>{$video->post_title}</strong> ({$categories_list})</p>";
-            echo "<video width='300' controls>
+                        echo "<p><strong>{$video->post_title}</strong> ({$categories_list})</p>";
+                        echo "<video width='80%' controls>
                     <source src='" . esc_url($video_url) . "' type='video/mp4'>
                 </video>";
-        }
-    } else {
-        echo '<p>Aucune vidéo trouvée.</p>';
-    }
-    ?>
+                    }
+                } else {
+                    echo '<p>Aucune vidéo trouvée.</p>';
+                }
+                ?>
+            </div>
+            <div class="formBox">
+                <div class="formcontent">
+                    <h2 class="title">Uploader une vidéo</h2>
+                    <form method="post" enctype="multipart/form-data">
+
+                        <div class="inputGroup">
+                            <input type="text" name="video_title" id="video_title" placeholder=" " required>
+                            <label for="video_title">Titre de la vidéo</label>
+                        </div>
+
+                        <div class="inputGroup">
+                            <select name="video_category" required>
+                                <option value="">-- Sélectionner une catégorie --</option>
+                                <?php
+                                if (!empty($all_video_categories) && !is_wp_error($all_video_categories)) {
+                                    foreach ($all_video_categories as $category) {
+                                        echo '<option value="' . esc_attr($category->slug) . '">' . esc_html($category->name) . '</option>';
+                                    }
+                                } else {
+                                    echo '<option value="">Aucune catégorie disponible</option>';
+                                }
+                                ?>
+                            </select>
+                        </div>
+
+                        <div class="inputGroup">
+                            <label class="video_file" for="video_file">Votre vidéo</label>
+                            <input class="hidden video_file" type="file" id="video_file" name="video_file" accept="video/mp4" required>
+                            <span class="file-name hidden">Aucun fichier sélectionné</span>
+                        </div>
+
+                        <button type="submit" name="submit_video">
+                            <p>Envoyer</p>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+
+        <a class="button" href="<?php echo wp_logout_url(home_url()) ?>"><p>Se déconnecter</p></a>
+    </main>
 
 <?php
+    ob_end_flush();
     get_footer();
 } else {
     wp_redirect(home_url('/inscription/'));
     exit;
 }
-?>

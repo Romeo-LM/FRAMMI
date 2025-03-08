@@ -26,7 +26,7 @@ if (is_user_logged_in()) {
 ?>
 
 <main class="form">
-    <div class="content">
+    <div class="formcontent">
         <h2 class="title">Connexion</h2>
 
         <form method="post">

@@ -23,6 +23,7 @@ export default class Router {
   }
 
   async fire(route, fn = 'init', args) {
+    /* console.log(`Tentative d'exécution de la route : ${route}`); */
     if (route === '' || typeof this.routes[route] === 'undefined') {
       return;
     }

@@ -8,7 +8,8 @@ import Router from './utils/Router'
 // can be a class or a simple function, class can be called dynamically, just need a init method 
 const routes = {
   common: () => import('./pages/Common'), // need an init method inside the class
-  home: () => import('./pages/Index'), 
+  home: () => import('./pages/Index'),
+  pageTemplateTemplateCompte: () => import('./pages/Compte'),
 };
 
 const App = (() => {

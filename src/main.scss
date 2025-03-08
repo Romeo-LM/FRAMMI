@@ -5,6 +5,7 @@
 @include meta.load-css('styles/footer.scss');
 @include meta.load-css('styles/index.scss');
 @include meta.load-css('styles/form.scss');
+@include meta.load-css('styles/compte.scss');
 
 html {
     overscroll-behavior: none;
@@ -27,6 +28,9 @@ b {
 a,
 p,
 button,
+span,
+select,
+option,
 label,
 h3 {
     font-family: text;
@@ -123,4 +127,8 @@ nav a {
 .error {
     color: red;
     text-align: center;
+}
+
+.hidden {
+    display: none;
 }

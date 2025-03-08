@@ -48,7 +48,7 @@ if (is_user_logged_in()) {
 ?>
 
 <main class="form">
-    <div class="content">
+    <div class="formcontent">
         <h2 class="title">Inscription</h2>
 
         <!-- Affichage des erreurs -->

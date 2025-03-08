@@ -1,5 +1,6 @@
 <?php
 /* Template Name: Connexion */
+ob_start();
 get_header();
 
 if (is_user_logged_in()) {
@@ -21,18 +22,35 @@ if (is_user_logged_in()) {
             exit;
         }
     }
+}
 ?>
-    <form method="post">
-        <label for="username">Nom d'utilisateur</label>
-        <input type="text" name="username" required>
 
-        <label for="password">Mot de passe</label>
-        <input type="password" name="password" required>
+<main class="form">
+    <div class="content">
+        <h2 class="title">Connexion</h2>
 
-        <label><input type="checkbox" name="remember"> Se souvenir de moi</label>
+        <form method="post">
+            <div class="inputGroup">
+                <input type="text" name="username" id="username" placeholder=" " required>
+                <label for="username">Nom d'utilisateur</label>
+            </div>
 
-        <button type="submit">Se connecter</button>
-    </form>
-    <p>Pas encore de compte ? <a href="<?php echo home_url('/inscription/'); ?>">Inscrivez-vous ici</a>.</p>
-<?php }
-get_footer(); ?>
+            <div class="inputGroup">
+                <input type="password" name="password" id="password" placeholder=" " required>
+                <label for="password">Mot de passe</label>
+
+            </div>
+
+            <label><input type="checkbox" name="remember"> Se souvenir de moi</label>
+
+            <button type="submit">
+                <p>Se connecter</p>
+            </button>
+        </form>
+        <p>Pas encore de compte ? <a href="<?php echo home_url('/inscription/'); ?>">Inscrivez-vous ici</a>.</p>
+    </div>
+</main>
+
+<?php
+ob_end_flush();
+get_footer();

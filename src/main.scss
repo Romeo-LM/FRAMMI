@@ -4,6 +4,7 @@
 @include meta.load-css('styles/header.scss');
 @include meta.load-css('styles/footer.scss');
 @include meta.load-css('styles/index.scss');
+@include meta.load-css('styles/form.scss');
 
 html {
     overscroll-behavior: none;
@@ -26,6 +27,7 @@ b {
 a,
 p,
 button,
+label,
 h3 {
     font-family: text;
     text-decoration: none;
@@ -44,6 +46,7 @@ h3 {
 }
 
 a.button,
+button,
 ul.menu a {
     position: relative;
     display: block;
@@ -115,4 +118,9 @@ nav a {
         background-position: 0 0;
     }
 
+}
+
+.error {
+    color: red;
+    text-align: center;
 }

@@ -46,6 +46,7 @@ main.account {
     }
 
     div.formcontent {
+
         div.inputGroup {
 
             label.video_file {
@@ -64,6 +65,48 @@ main.account {
                 left: 8px;
                 position: absolute;
                 pointer-events: none;
+            }
+        }
+    }
+}
+
+@media (max-width:800px) {
+
+    main.account {
+    height: fit-content;
+
+        div.row {
+            flex-direction: column-reverse;
+            width: 100%;
+            gap: 32px;
+    
+            >div {
+                width: 100%;
+            }
+    
+            div.videoBox {
+                max-height: 50dvh;
+                height: fit-content;
+    
+                h2 {
+                    font-size: 16px;
+                    line-height: 20px;
+                }
+            }
+        }
+
+        div.formcontent {
+
+            div.inputGroup {
+
+                label.video_file {
+                    height: 32px;
+                }
+    
+                span {
+                    padding: 0 4px;
+                    left: 8px;
+                }
             }
         }
     }

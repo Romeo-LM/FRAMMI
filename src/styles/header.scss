@@ -27,9 +27,10 @@ header {
 
     nav {
         display: flex;
-        gap: 64px;
+        gap: 16px 64px;
         align-items: center;
         justify-content: center;
+        flex-wrap: wrap;
     }
 
     &.sticky {
@@ -41,6 +42,7 @@ header {
 
     header {
         padding: variables.$header_padding 8px;
+        justify-content: center;
 
         >a,
         div.menu-menu-container {
@@ -49,7 +51,6 @@ header {
 
         nav {
             gap: 8px;
-            flex-wrap: wrap;
 
             a {
                 font-size: 16px;

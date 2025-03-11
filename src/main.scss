@@ -7,6 +7,25 @@
 @include meta.load-css('styles/form.scss');
 @include meta.load-css('styles/compte.scss');
 
+@keyframes rotation {
+    0% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(20deg);
+    }
+    50% {
+        transform: rotate(0deg);
+
+    }
+    75% {
+        transform: rotate(-20deg);
+    }
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
 html {
     overscroll-behavior: none;
     scroll-behavior: smooth;

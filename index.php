@@ -32,18 +32,19 @@ get_header();
 
     <section class="two" id="<?php echo get_field('section2Nav'); ?>">
 
-        <div class="title">
-            <h2><?php echo acf_esc_html(get_field('section2Title')); ?></h2>
-            <h3><?php echo acf_esc_html(get_field('section2Subtitle')); ?></h3>
-        </div>
-
         <div class="content">
 
             <img src="<?php echo esc_url(get_field('section2IconeG')); ?>" alt="illustration">
 
-            <a href="<?php echo esc_url(home_url('/compte/')); ?>" class="button">
-                <p><?php echo get_field('section2Nav'); ?></p>
-            </a>
+            <div class="title">
+                <h2><?php echo acf_esc_html(get_field('section2Title')); ?></h2>
+                <h3><?php echo acf_esc_html(get_field('section2Subtitle')); ?></h3>
+
+                <a href="<?php echo esc_url(home_url('/compte/')); ?>" class="button">
+                    <p><?php echo get_field('section2Nav'); ?></p>
+                </a>
+            </div>
+
 
             <img src="<?php echo esc_url(get_field('section2IconeD')); ?>" alt="illustration">
 
@@ -97,10 +98,20 @@ get_header();
                 $nbjury = count($jurys);
                 foreach ($jurys as $i => $jury) {
                 ?>
-                    <div class="jury">
-                        <img src="<?php echo esc_url($jury['section4JuryImg']); ?>" alt="<?php echo esc_textarea($jury['section4JuryName']); ?>">
+                    <a class="jury" href="<?php if ($jury['section4JuryLink']) echo esc_url($jury['section4JuryLink']); ?>">
+                        <?php 
+                        if ($jury['juryType'] == 'Photo') {
+                        ?>
+                            <img src="<?php echo esc_url($jury['section4JuryImg']); ?>" alt="<?php echo esc_textarea($jury['section4JuryName']); ?>">
+                        <?php
+                        } else {
+                        ?>
+                            <video autoplay loop src="<?php echo esc_url($jury['section4JuryVideo']); ?>"></video>
+                        <?php
+                        }
+                        ?>
                         <p><?php echo esc_textarea($jury['section4JuryName']); ?></p>
-                    </div>
+                    </a>
                     <?php
                 };
 

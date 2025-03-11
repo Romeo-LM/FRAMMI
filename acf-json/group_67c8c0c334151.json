@@ -93,6 +93,33 @@
             "rows_per_page": 20,
             "sub_fields": [
                 {
+                    "key": "field_67cee90fe1a16",
+                    "label": "TYPE DE CONTENUE POUR PRÉSENTATION JURY",
+                    "name": "juryType",
+                    "aria-label": "",
+                    "type": "select",
+                    "instructions": "renseigner le type de votre contenu pour mettre en avant votre membre du jury",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {
+                        "Photo": "photo",
+                        "Vidéo": "video"
+                    },
+                    "default_value": false,
+                    "return_format": "value",
+                    "multiple": 0,
+                    "allow_null": 0,
+                    "ui": 0,
+                    "ajax": 0,
+                    "placeholder": "",
+                    "parent_repeater": "field_67c8c452be69a"
+                },
+                {
                     "key": "field_67c8c49abe69b",
                     "label": "IMAGE",
                     "name": "section4JuryImg",
@@ -100,7 +127,15 @@
                     "type": "image",
                     "instructions": "renseigner une photo du membre du jury",
                     "required": 1,
-                    "conditional_logic": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_67cee90fe1a16",
+                                "operator": "==",
+                                "value": "Photo"
+                            }
+                        ]
+                    ],
                     "wrapper": {
                         "width": "",
                         "class": "",
@@ -137,6 +172,53 @@
                     "placeholder": "John Doe",
                     "prepend": "",
                     "append": "",
+                    "parent_repeater": "field_67c8c452be69a"
+                },
+                {
+                    "key": "field_67cef323e1a18",
+                    "label": "VIDÉO",
+                    "name": "section4JuryVideo",
+                    "aria-label": "",
+                    "type": "file",
+                    "instructions": "renseigner une vidéo pour présenter votre jury",
+                    "required": 1,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_67cee90fe1a16",
+                                "operator": "==",
+                                "value": "Vidéo"
+                            }
+                        ]
+                    ],
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "url",
+                    "library": "all",
+                    "min_size": "",
+                    "max_size": "",
+                    "mime_types": "",
+                    "parent_repeater": "field_67c8c452be69a"
+                },
+                {
+                    "key": "field_67cee9a4e1a17",
+                    "label": "LIEN",
+                    "name": "section4JuryLink",
+                    "aria-label": "",
+                    "type": "url",
+                    "instructions": "renseigner un lien assigner au jury",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "placeholder": "",
                     "parent_repeater": "field_67c8c452be69a"
                 }
             ]
@@ -182,5 +264,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1741211164
+    "modified": 1741616053
 }

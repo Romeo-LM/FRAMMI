@@ -120,6 +120,8 @@ section.one {
 section.two {
     background-color: variables.$secondary_color;
     gap: 24px;
+    min-height: 400px;
+    justify-content: center;
 
     div.content {
         position: relative;
@@ -128,14 +130,19 @@ section.two {
         align-items: center;
 
         img {
-            max-height: 600px;
-            max-width: 600px;
+            max-height: 400px;
+            max-width: 248px;
             height: fit-content;
             width: fit-content;
+            animation: rotation 30s linear infinite;
+
+            &:last-child {
+                animation: rotation 30s reverse 1s linear infinite;
+            }
         }
 
         a {
-            position: absolute;
+            margin-top: 24px;
         }
     }
 }
@@ -211,7 +218,8 @@ section.four {
         align-items: center;
         gap: 64px;
 
-        div.jury {
+        div.jury,
+        a.jury {
             position: relative;
             display: flex;
             align-items: center;
@@ -221,6 +229,7 @@ section.four {
             border-radius: 8px;
             overflow: hidden;
 
+            video,
             img {
                 transition: all 300ms;
                 max-height: 100%;
@@ -240,7 +249,8 @@ section.four {
             &:hover {
                 cursor: pointer;
 
-                img {
+                img,
+                video {
                     transform: scale(1.2);
                 }
 

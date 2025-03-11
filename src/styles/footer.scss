@@ -98,3 +98,34 @@ footer {
         }
     }
 }
+
+@media (max-width: 800px) {
+
+    footer {
+        gap: 16px;
+
+        div.content {
+            flex-direction: column;
+
+            nav {
+                display: none;
+            }
+
+            div.logo {
+
+                a {
+
+                    p {
+                        font-size: 16px;
+                        line-height: 20px;
+                        white-space: nowrap;
+                    }
+                }
+            }
+
+            div.links {
+                flex-direction: row;
+            }
+        }
+    }
+}

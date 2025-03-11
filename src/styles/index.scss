@@ -368,3 +368,172 @@ section.six {
         text-align: center;
     }
 }
+
+@media (max-width: 800px) {
+
+    section {
+        gap: 32px;
+        padding: 32px 0;
+    }
+
+    section.hero {
+
+        h2 {
+            font-size: 24px;
+        }
+
+        div.animation {
+            height: unset;
+            width: 75%;
+            background-color: transparent;
+            text-align: center;
+        }
+    }
+
+    section.one {
+        padding: 64px 0;
+
+        p {
+            font-size: 16px;
+            line-height: 20px;
+        }
+    }
+
+    section.two {
+
+        div.content {
+
+            img {
+                display: none;
+            }
+        }
+    }
+
+    section.three {
+
+        div.categories {
+            gap: 32px;
+            max-width: 95%;
+
+            div.category {
+                height: 144px;
+                width: 144px;
+
+                img {
+                    max-width: 80px;
+                    max-height: 80px;
+                }
+
+                p {
+                    font-size: 16px;
+                    line-height: 20px;
+                }
+
+                &:hover {
+
+                    p {
+                        transform: translateY(24px);
+                    }
+                }
+            }
+        }
+    }
+
+    section.four {
+    
+        div.jurys {
+    
+            div.jury,
+            a.jury {
+                height: 400px;
+                width: 320px;
+    
+                p {
+                    font-size: 16px;
+                    line-height: 20px;
+                }
+    
+                &:hover {
+
+                    p {
+                        transform: translateY(-24px);
+                    }
+                }
+            }
+        }
+    
+        >p {
+            font-size: 24px;
+            line-height: 28px;
+        }
+    }
+
+    section.five {
+    
+        div.content {
+            flex-direction: column-reverse;
+            align-items: center;
+            gap: 64px;
+    
+            iframe {
+                width: 80%;
+            }
+    
+            div.infos {
+                max-width: 80%;
+                gap: 16px;
+    
+                div.info {
+                    gap: 16px;
+    
+                    img {
+                        height: 40px;
+                    }
+                }
+            }
+        }
+    }
+
+    section.six {
+    
+        div.content {
+            gap: 32px;
+    
+            div.categorie {
+                padding: 16px 32px 32px;
+                border-radius: 8px;
+                min-width: 40%;
+                gap: 32px;
+    
+                >p {
+
+                    font-size: 16px;
+                    line-height: 20px;
+                }
+    
+                div.prizes {
+                    gap: 16px;
+    
+                    div.prize {
+                        gap: 8px;
+    
+                        img {
+                            height: 24px;
+                        }
+    
+                        p {
+                            font-size: 16px;
+                            line-height: 20px;
+                        }
+                    }
+                }
+    
+            }
+        }
+    
+        >p {
+            font-size: 16px;
+            line-height: 20px;
+        }
+    }
+}

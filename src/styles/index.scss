@@ -186,9 +186,9 @@ section.three {
                 position: absolute;
                 bottom: 0;
                 z-index: -1;
-                font-size: 24px;
-                line-height: 28px;
-                font-weight: 800;
+                font-size: 16px;
+                line-height: 20px;
+                font-weight: 700;
             }
 
             &:hover {
@@ -207,8 +207,8 @@ section.three {
     }
 }
 
-section.four {
-    background-color: variables.$secondary_color;
+section.jurys {
+    color: variables.$secondary_color;
     align-items: center;
 
     div.jurys {
@@ -272,8 +272,10 @@ section.four {
     }
 }
 
-section.five {
+section.infoPratique {
     color: variables.$secondary_color;
+    border-bottom: 1px solid variables.$third_color;
+    border-top: 1px solid variables.$third_color;
 
     div.content {
         display: flex;
@@ -309,8 +311,10 @@ section.five {
     }
 }
 
-section.six {
-    color: variables.$secondary_color;
+section.prix {
+    background-color: variables.$secondary_color;
+    color: variables.$primary_color;
+    position: relative;
 
     div.content {
         display: flex;
@@ -319,6 +323,7 @@ section.six {
         gap: 120px;
 
         div.categorie {
+            border: 1px solid variables.$third_color;
             background-color: variables.$secondary_color;
             color: variables.$primary_color;
             padding: 32px 16px;
@@ -361,12 +366,31 @@ section.six {
         }
     }
 
-    >p {
-        font-weight: 600;
-        font-size: 24px;
-        line-height: 28px;
-        text-align: center;
+    div.shape {
+        width: 150px;
+        height: 150px;
+        background-color: variables.$third_color;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        bottom: 24px;
+        left: 48px;
+        animation: rotation-full 20s linear infinite;
+
+
+        p {
+            color: variables.$secondary_color;
+            font-weight: 600;
+            font-size: 24px;
+            line-height: 28px;
+            text-align: center;
+            padding: 0 16px;
+            animation: rotation-full 20s reverse linear infinite;
+        }
     }
+
+
 }
 
 @media (max-width: 800px) {
@@ -440,19 +464,19 @@ section.six {
     }
 
     section.four {
-    
+
         div.jurys {
-    
+
             div.jury,
             a.jury {
                 height: 400px;
                 width: 320px;
-    
+
                 p {
                     font-size: 16px;
                     line-height: 20px;
                 }
-    
+
                 &:hover {
 
                     p {
@@ -461,7 +485,7 @@ section.six {
                 }
             }
         }
-    
+
         >p {
             font-size: 24px;
             line-height: 28px;
@@ -469,23 +493,23 @@ section.six {
     }
 
     section.five {
-    
+
         div.content {
             flex-direction: column-reverse;
             align-items: center;
             gap: 64px;
-    
+
             iframe {
                 width: 80%;
             }
-    
+
             div.infos {
                 max-width: 80%;
                 gap: 16px;
-    
+
                 div.info {
                     gap: 16px;
-    
+
                     img {
                         height: 40px;
                     }
@@ -495,42 +519,42 @@ section.six {
     }
 
     section.six {
-    
+
         div.content {
             gap: 32px;
-    
+
             div.categorie {
                 padding: 16px 32px 32px;
                 border-radius: 8px;
                 min-width: 40%;
                 gap: 32px;
-    
+
                 >p {
 
                     font-size: 16px;
                     line-height: 20px;
                 }
-    
+
                 div.prizes {
                     gap: 16px;
-    
+
                     div.prize {
                         gap: 8px;
-    
+
                         img {
                             height: 24px;
                         }
-    
+
                         p {
                             font-size: 16px;
                             line-height: 20px;
                         }
                     }
                 }
-    
+
             }
         }
-    
+
         >p {
             font-size: 16px;
             line-height: 20px;

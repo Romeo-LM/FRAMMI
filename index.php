@@ -76,104 +76,7 @@ get_header();
         </div>
     </section>
 
-    <section class="four" id="<?php echo get_field('section4Nav'); ?>">
-
-        <div class="title">
-            <h2><?php echo acf_esc_html(get_field('section4Title')); ?></h2>
-            <h3><?php echo acf_esc_html(get_field('section4Subtitle')); ?></h3>
-        </div>
-
-        <div class="jurys">
-            <?php
-            if (get_field('juryInComming')) {
-                for ($i = 0; $i < 3; $i++) {
-            ?>
-                    <div class="jury none"></div>
-                <?php
-                }
-                ?>
-                <?php
-            } else {
-                $jurys = get_field('jurys');
-                $nbjury = count($jurys);
-                foreach ($jurys as $i => $jury) {
-                ?>
-                    <a class="jury" href="<?php if ($jury['section4JuryLink']) echo esc_url($jury['section4JuryLink']); ?>">
-                        <?php 
-                        if ($jury['juryType'] == 'Photo') {
-                        ?>
-                            <img src="<?php echo esc_url($jury['section4JuryImg']); ?>" alt="<?php echo esc_textarea($jury['section4JuryName']); ?>">
-                        <?php
-                        } else {
-                        ?>
-                            <video autoplay loop src="<?php echo esc_url($jury['section4JuryVideo']); ?>"></video>
-                        <?php
-                        }
-                        ?>
-                        <p><?php echo esc_textarea($jury['section4JuryName']); ?></p>
-                    </a>
-                    <?php
-                };
-
-                if ($nbjury <= 3) {
-                    for ($i = $nbjury; $i < 3; $i++) {
-                    ?>
-                        <div class="jury none"></div>
-            <?php
-                    }
-                }
-            }
-            ?>
-        </div>
-
-        <?php
-        if (get_field('juryInComming')) {
-        ?>
-            <p>ARRIVE PROCHAINEMENT !</p>
-        <?php
-        }
-        ?>
-
-    </section>
-
-    <div class="transition" data-url-el="<?php echo esc_url(get_field('sectionTransition')); ?>"></div>
-
-    <section class="five" id="<?php echo get_field('section5Nav'); ?>">
-
-        <div class="title">
-            <h2><?php echo acf_esc_html(get_field('section5Title')); ?></h2>
-            <h3><?php echo acf_esc_html(get_field('section5Subtitle')); ?></h3>
-        </div>
-
-        <div class="content">
-            <?php echo get_field('section5Map') ?>
-
-            <div class="infos">
-                <?php
-                $infos = get_field('section5Infos');
-
-                foreach ($infos as $i => $info) {
-                ?>
-                    <div class="info">
-                        <?php
-                        if ($info['section5InfoIcone']) {
-                        ?>
-                            <img src="<?php echo esc_url($info['section5InfoIcone']); ?>" alt="<?php echo esc_html($info['section5Info']); ?>;?>">
-                        <?php
-                        }
-                        ?>
-                        <p><?php echo acf_esc_html($info['section5Info']); ?></p>
-
-                    </div>
-                <?php
-                }
-                ?>
-            </div>
-        </div>
-
-    </section>
-
-    <section class="six" id="<?php echo get_field('section6Nav'); ?>">
+    <section class="prix" id="<?php echo get_field('section6Nav'); ?>">
 
         <div class="title">
             <h2><?php echo acf_esc_html(get_field('section6Title')); ?></h2>
@@ -218,10 +121,109 @@ get_header();
         <?php
         if (get_field('section6More')) {
         ?>
-            <p><?php echo acf_esc_html(get_field('section6MoreText')); ?></p>
+            <div class="shape" data-url-clip-path="<?php echo esc_url(get_field('section6MoreForm')); ?>">
+                <p><?php echo acf_esc_html(get_field('section6MoreText')); ?></p>
+            </div>
         <?php
         }
         ?>
+
+    </section>
+
+    <div class="transition" data-url-el="<?php echo esc_url(get_field('sectionTransition')); ?>"></div>
+
+    <section class="jurys" id="<?php echo get_field('section4Nav'); ?>">
+
+        <div class="title">
+            <h2><?php echo acf_esc_html(get_field('section4Title')); ?></h2>
+            <h3><?php echo acf_esc_html(get_field('section4Subtitle')); ?></h3>
+        </div>
+
+        <div class="jurys">
+            <?php
+            if (get_field('juryInComming')) {
+                for ($i = 0; $i < 3; $i++) {
+            ?>
+                    <div class="jury none"></div>
+                <?php
+                }
+                ?>
+                <?php
+            } else {
+                $jurys = get_field('jurys');
+                $nbjury = count($jurys);
+                foreach ($jurys as $i => $jury) {
+                ?>
+                    <a class="jury" href="<?php if ($jury['section4JuryLink']) echo esc_url($jury['section4JuryLink']); ?>">
+                        <?php
+                        if ($jury['juryType'] == 'Photo') {
+                        ?>
+                            <img src="<?php echo esc_url($jury['section4JuryImg']); ?>" alt="<?php echo esc_textarea($jury['section4JuryName']); ?>">
+                        <?php
+                        } else {
+                        ?>
+                            <video autoplay loop src="<?php echo esc_url($jury['section4JuryVideo']); ?>"></video>
+                        <?php
+                        }
+                        ?>
+                        <p><?php echo esc_textarea($jury['section4JuryName']); ?></p>
+                    </a>
+                    <?php
+                };
+
+                if ($nbjury <= 3) {
+                    for ($i = $nbjury; $i < 3; $i++) {
+                    ?>
+                        <div class="jury none"></div>
+            <?php
+                    }
+                }
+            }
+            ?>
+        </div>
+
+        <?php
+        if (get_field('juryInComming')) {
+        ?>
+            <p>ARRIVE PROCHAINEMENT !</p>
+        <?php
+        }
+        ?>
+
+    </section>
+
+    <section class="infoPratique" id="<?php echo get_field('section5Nav'); ?>">
+
+        <div class="title">
+            <h2><?php echo acf_esc_html(get_field('section5Title')); ?></h2>
+            <h3><?php echo acf_esc_html(get_field('section5Subtitle')); ?></h3>
+        </div>
+
+        <div class="content">
+            <?php echo get_field('section5Map') ?>
+
+            <div class="infos">
+                <?php
+                $infos = get_field('section5Infos');
+
+                foreach ($infos as $i => $info) {
+                ?>
+                    <div class="info">
+                        <?php
+                        if ($info['section5InfoIcone']) {
+                        ?>
+                            <img src="<?php echo esc_url($info['section5InfoIcone']); ?>" alt="<?php echo esc_html($info['section5Info']); ?>;?>">
+                        <?php
+                        }
+                        ?>
+                        <p><?php echo acf_esc_html($info['section5Info']); ?></p>
+
+                    </div>
+                <?php
+                }
+                ?>
+            </div>
+        </div>
 
     </section>
 </main>

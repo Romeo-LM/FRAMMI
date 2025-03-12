@@ -1,6 +1,6 @@
 {
     "key": "group_67c977eb35ef2",
-    "title": "SECTION 6",
+    "title": "LES PRIX",
     "fields": [
         {
             "key": "field_67c977eb0324b",
@@ -226,6 +226,39 @@
             "placeholder": "+ 2 trophées a découvrir le jour-j !",
             "prepend": "",
             "append": ""
+        },
+        {
+            "key": "field_67d16ae28fa42",
+            "label": "FORME",
+            "name": "section6MoreForm",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "renseigner l'image d'un masque de forme",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_67c97c706b209",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "url",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": "",
+            "preview_size": "medium"
         }
     ],
     "location": [
@@ -248,5 +281,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1741258041
+    "modified": 1741801592
 }

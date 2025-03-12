@@ -1,6 +1,6 @@
 {
     "key": "group_67c95f6b70790",
-    "title": "SECTION 5",
+    "title": "INFO COMPLÉMENTAIRE",
     "fields": [
         {
             "key": "field_67c95f6c756c2",
@@ -174,5 +174,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1741251929
+    "modified": 1741800750
 }

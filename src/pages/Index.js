@@ -7,6 +7,7 @@ export default class Index {
         const canvas = document.querySelector('.animation');
         const section1 = document.querySelector('section.one');
         const transition = document.querySelectorAll('div.transition');
+        const shapeElement = document.querySelector("div.shape");
 
         if (canvas) {
             lottie.loadAnimation({
@@ -37,5 +38,13 @@ export default class Index {
                 });
             };
         };
+
+        if (shapeElement) {
+            const maskUrl = shapeElement.getAttribute("data-url-clip-path");
+            if (maskUrl) {
+                shapeElement.style.webkitMaskImage = `url(${maskUrl})`;
+                shapeElement.style.maskImage = `url(${maskUrl})`;
+            }
+        }
     }
 }

@@ -1,6 +1,6 @@
 {
     "key": "group_67c8c0c334151",
-    "title": "SECTION 4",
+    "title": "LE JURY",
     "fields": [
         {
             "key": "field_67c8c0c374a40",
@@ -264,5 +264,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1741616053
+    "modified": 1741800722
 }

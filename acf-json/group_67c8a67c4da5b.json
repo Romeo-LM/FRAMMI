@@ -1,6 +1,6 @@
 {
     "key": "group_67c8a67c4da5b",
-    "title": "SECTION 3",
+    "title": "LES CATÉGORIES",
     "fields": [
         {
             "key": "field_67c8a67cc1012",
@@ -154,5 +154,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1741206562
+    "modified": 1741800707
 }

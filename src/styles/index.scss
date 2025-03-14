@@ -30,6 +30,7 @@ section.hero {
         font-family: text;
         font-size: 32px;
         line-height: 36px;
+        text-align: center;
     }
 
     div.animation {
@@ -463,7 +464,7 @@ section.prix {
         }
     }
 
-    section.four {
+    section.jurys {
 
         div.jurys {
 
@@ -492,7 +493,7 @@ section.prix {
         }
     }
 
-    section.five {
+    section.infoPratique {
 
         div.content {
             flex-direction: column-reverse;
@@ -518,7 +519,7 @@ section.prix {
         }
     }
 
-    section.six {
+    section.prix {
 
         div.content {
             gap: 32px;
@@ -555,9 +556,19 @@ section.prix {
             }
         }
 
-        >p {
-            font-size: 16px;
-            line-height: 20px;
+        div.shape {
+            width: 75px;
+            height: 75px;
+            bottom: 12px;
+            left: 24px;   
+            -webkit-mask-size: contain; 
+            mask-size: contain; 
+    
+            p {
+                font-size: 12px;
+                line-height: 16px;
+                padding: 0 8px;
+            }
         }
     }
 }
